@@ -174,8 +174,6 @@ const handleSecondLevelSelect = (path: string) => {
 .layout-tlr {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow: hidden;
 }
 
 .topbar {
@@ -196,27 +194,6 @@ const handleSecondLevelSelect = (path: string) => {
   flex: 1;
   min-width: 0;
   height: 100%;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  color: var(--text-h);
-  flex-shrink: 0;
-}
-
-.logo-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 16px;
 }
 
 .top-menu {
@@ -242,20 +219,6 @@ const handleSecondLevelSelect = (path: string) => {
   min-height: 0;
 }
 
-.sidebar {
-  width: 220px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid var(--border);
-  background: var(--panel-bg);
-  transition: width 0.3s ease;
-
-  &.collapsed {
-    width: 64px;
-  }
-}
-
 .submenu-wrap {
   flex: 1;
   overflow-y: auto;
@@ -265,30 +228,5 @@ const handleSecondLevelSelect = (path: string) => {
     border-right: none;
     background-color: transparent;
   }
-}
-
-.toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  border: none;
-  border-top: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  font-size: 14px;
-  transition: color 0.2s;
-
-  &:hover {
-    color: var(--accent);
-  }
-}
-
-.content {
-  flex: 1;
-  padding: 20px;
-  overflow: auto;
-  min-width: 0;
 }
 </style>

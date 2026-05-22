@@ -245,6 +245,13 @@ const adminMenus: MenuItem[] = [
         title: '基础测试',
         icon: 'Cpu',
       },
+      {
+        path: '/component-test/permission-switch',
+        name: 'PermissionSwitch',
+        component: 'views/ComponentTest/PermissionSwitch/index',
+        title: '权限切换',
+        icon: 'Switch',
+      },
     ],
   },
 ]

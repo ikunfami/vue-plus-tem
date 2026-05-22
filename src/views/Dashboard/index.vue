@@ -1,6 +1,6 @@
 <template>
   <div class="page-container">
-    <h1>仪表盘</h1>
+    <router-view />
   </div>
 </template>
 

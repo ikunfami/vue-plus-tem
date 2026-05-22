@@ -31,8 +31,6 @@ const app = useAppStore()
 .layout-tb {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow: hidden;
 }
 
 .topbar {
@@ -44,27 +42,6 @@ const app = useAppStore()
   border-bottom: 1px solid var(--border);
   background: var(--panel-bg);
   gap: 20px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  color: var(--text-h);
-  flex-shrink: 0;
-}
-
-.logo-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 16px;
 }
 
 .topbar-left {
@@ -84,12 +61,5 @@ const app = useAppStore()
 
 .nav-right {
   width: 300px;
-}
-
-.content {
-  flex: 1;
-  padding: 20px;
-  overflow: auto;
-  min-width: 0;
 }
 </style>
