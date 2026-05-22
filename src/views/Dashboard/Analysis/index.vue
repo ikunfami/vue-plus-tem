@@ -1,0 +1,13 @@
+<template>
+  <div class="page-container">
+    <h1>分析页</h1>
+  </div>
+</template>
+
+<script setup lang="ts"></script>
+
+<style scoped lang="scss">
+.page-container {
+  padding: 20px;
+}
+</style>

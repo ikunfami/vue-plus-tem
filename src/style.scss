@@ -1,0 +1,117 @@
+@mixin dark-theme {
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --bg: #16171d;
+  --panel-bg: #16171d;
+  --border: #2e303a;
+  --code-bg: #1f2028;
+  --accent: #c084fc;
+  --accent-bg: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 50%, transparent);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  color-scheme: dark;
+
+  /* Element Plus 暗色主题色 */
+  --el-color-primary: #c084fc;
+  --el-color-primary-light-3: #d0a0fd;
+  --el-color-primary-light-5: #debbfe;
+  --el-color-primary-light-7: #ecd6fe;
+  --el-color-primary-light-8: #f3e6ff;
+  --el-color-primary-light-9: #f9f2ff;
+  --el-color-primary-dark-2: #9a6aca;
+}
+
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #F3F6FB;
+  --panel-bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 50%, transparent);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  /* Element Plus 主题色 — 与系统 accent 保持一致 */
+  --el-color-primary: #aa3bff;
+  --el-color-primary-light-3: #c066ff;
+  --el-color-primary-light-5: #d18fff;
+  --el-color-primary-light-7: #e2b8ff;
+  --el-color-primary-light-8: #ebd4ff;
+  --el-color-primary-light-9: #f5eaff;
+  --el-color-primary-dark-2: #882fcc;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    @include dark-theme;
+  }
+
+  :root:not(.light) #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+:root.dark {
+  @include dark-theme;
+}
+
+:root.dark #social .button-icon {
+  filter: invert(1) brightness(2);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+#nprogress {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#nprogress .bar {
+  height: 2px;
+  width: 0%;
+  background: var(--accent, #aa3bff);
+  box-shadow: 0 0 6px var(--accent, #aa3bff);
+}

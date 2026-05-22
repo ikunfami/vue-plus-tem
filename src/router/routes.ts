@@ -1,0 +1,69 @@
+import type { RouteRecordRaw } from 'vue-router'
+import { config } from '@/config'
+import Home from '@/views/Home/index.vue'
+import Login from '@/views/Login/index.vue'
+import Register from '@/views/Register/index.vue'
+import Gateway from '@/views/Gateway/index.vue'
+import NotFound from '@/views/404/index.vue'
+
+/**
+ * 本地静态路由配置
+ * 这些路由在应用启动时就已经确定，不需要从后端获取
+ */
+export const constantRoutes: RouteRecordRaw[] = [
+  {
+    path: config.routes.loginPath,
+    name: 'Login',
+    component: Login,
+    meta: {
+      title: '登录',
+      hidden: true, // 不在菜单中显示
+    },
+  },
+  {
+    path: config.routes.registerPath,
+    name: 'Register',
+    component: Register,
+    meta: {
+      title: '注册',
+      hidden: true,
+    },
+  },
+  {
+    path: '/',
+    name: 'Gateway',
+    component: Gateway,
+    meta: {
+      title: '门户',
+      hidden: true,
+    },
+  },
+  {
+    path: config.routes.homePath,
+    name: 'Home',
+    component: Home,
+    meta: {
+      title: '首页',
+      icon: 'HomeFilled',
+    },
+  },
+  {
+    path: config.routes.notFoundPath,
+    name: 'NotFoundPage',
+    component: NotFound,
+    meta: {
+      title: '404',
+      hidden: true,
+    },
+  },
+]
+
+/**
+ * 404 页面路由（必须放在最后）
+ * 捕获所有未匹配的路径并重定向到 /404
+ */
+export const notFoundRoute: RouteRecordRaw = {
+  path: '/:pathMatch(.*)*',
+  name: 'NotFound',
+  redirect: config.routes.notFoundPath,
+}
