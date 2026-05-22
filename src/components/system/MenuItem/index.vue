@@ -70,6 +70,8 @@ const titleMap: Record<string, string> = {
   用户统计: 'menu.userStats',
   组件测试: 'menu.componentTest',
   基础测试: 'menu.basicTest',
+  权限切换: 'menu.permissionSwitch',
+  权限控制: 'menu.permissionDemo',
 }
 
 function translateTitle(title: string) {

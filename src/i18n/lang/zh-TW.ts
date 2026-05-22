@@ -53,6 +53,8 @@ export default {
     userStats: '使用者統計',
     componentTest: '元件測試',
     basicTest: '基礎測試',
+    permissionSwitch: '權限切換',
+    permissionDemo: '權限控制',
   },
   navbar: {
     doc: '查看文件',

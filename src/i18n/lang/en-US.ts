@@ -53,6 +53,8 @@ export default {
     userStats: 'User Statistics',
     componentTest: 'Component Test',
     basicTest: 'Basic Test',
+    permissionSwitch: 'Permission Switch',
+    permissionDemo: 'Permission Demo',
   },
   navbar: {
     doc: 'Documentation',

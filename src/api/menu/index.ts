@@ -1,7 +1,7 @@
 import { useUserStore } from '@/store/user'
 
 /**
- * 菜单项数据结构
+ * 菜单项数据结构（用于路由生成）
  */
 export interface MenuItem {
   /** 菜单路径 */
@@ -25,6 +25,8 @@ export interface MenuItem {
   /** 其他元数据 */
   meta?: Record<string, any>
 }
+
+/* ==================== 原有模拟数据（供非管理员角色使用） ==================== */
 
 /**
  * 模拟菜单数据 - 管理员角色
@@ -252,6 +254,13 @@ const adminMenus: MenuItem[] = [
         title: '权限切换',
         icon: 'Switch',
       },
+      {
+        path: '/component-test/permission-demo',
+        name: 'PermissionDemo',
+        component: 'views/ComponentTest/PermissionDemo/index',
+        title: '权限控制',
+        icon: 'Key',
+      },
     ],
   },
 ]
@@ -359,6 +368,132 @@ const testMenus: MenuItem[] = [
   },
 ]
 
+/* ==================== 菜单管理（SysMenu）扩展 ==================== */
+
+/**
+ * 系统菜单项（用于菜单管理页面）
+ */
+export interface SysMenu {
+  id: number
+  parentId: number | null
+  title: string
+  name: string
+  path: string
+  component?: string
+  icon?: string
+  sort: number
+  status: 'active' | 'inactive'
+  hidden: boolean
+  keepAlive?: boolean
+  permission?: string
+  redirect?: string
+  menuType: 'directory' | 'menu' | 'button'
+  createTime: string
+  children?: SysMenu[]
+}
+
+/**
+ * 将原有 MenuItem 转换为 SysMenu（初始化用）
+ */
+function convertAdminMenus(
+  menus: MenuItem[],
+  parentId: number | null = null,
+  startId = 1
+): { menus: SysMenu[]; nextId: number } {
+  let currentId = startId
+  const result: SysMenu[] = []
+  menus.forEach((m, index) => {
+    const id = currentId++
+    const menuType: SysMenu['menuType'] = m.children && m.children.length > 0 ? 'directory' : 'menu'
+    const sysMenu: SysMenu = {
+      id,
+      parentId,
+      title: m.title,
+      name: m.name || '',
+      path: m.path,
+      component: m.component,
+      icon: m.icon,
+      sort: index + 1,
+      status: 'active',
+      hidden: !!m.hidden,
+      keepAlive: false,
+      permission: m.permission,
+      redirect: m.redirect,
+      menuType,
+      createTime: '2026-01-10 08:00:00',
+    }
+    if (m.children && m.children.length > 0) {
+      const childRes = convertAdminMenus(m.children, id, currentId)
+      sysMenu.children = childRes.menus
+      currentId = childRes.nextId
+    }
+    result.push(sysMenu)
+  })
+  return { menus: result, nextId: currentId }
+}
+
+/** 初始化 sysMenuList（深拷贝，避免污染原始 adminMenus） */
+const { menus: initialSysMenus, nextId: initialNextId } = convertAdminMenus(adminMenus)
+let sysMenuList: SysMenu[] = JSON.parse(JSON.stringify(initialSysMenus))
+let sysMenuId = initialNextId
+
+/**
+ * 将 SysMenu 转换为 MenuItem（供动态路由使用）
+ * 过滤掉禁用状态和按钮类型
+ */
+function sysMenusToMenuItems(sysMenus: SysMenu[]): MenuItem[] {
+  return sysMenus
+    .filter((m) => m.status === 'active' && m.menuType !== 'button')
+    .sort((a, b) => a.sort - b.sort)
+    .map((m) => {
+      const item: MenuItem = {
+        path: m.path,
+        component: m.component,
+        name: m.name || undefined,
+        redirect: m.redirect,
+        title: m.title,
+        icon: m.icon,
+        hidden: m.hidden,
+        permission: m.permission,
+        meta: { keepAlive: m.keepAlive },
+      }
+      if (m.children && m.children.length > 0) {
+        item.children = sysMenusToMenuItems(m.children)
+      }
+      return item
+    })
+}
+
+/**
+ * 扁平化树形菜单
+ */
+function flattenSysMenus(menus: SysMenu[]): SysMenu[] {
+  const result: SysMenu[] = []
+  menus.forEach((m) => {
+    result.push(m)
+    if (m.children && m.children.length > 0) {
+      result.push(...flattenSysMenus(m.children))
+    }
+  })
+  return result
+}
+
+/**
+ * 根据扁平列表重建树
+ */
+function buildSysMenuTree(flatList: SysMenu[], parentId: number | null = null): SysMenu[] {
+  const nodes = flatList.filter((m) => m.parentId === parentId).sort((a, b) => a.sort - b.sort)
+  return nodes.map((node) => {
+    const children = buildSysMenuTree(flatList, node.id)
+    if (children.length > 0) {
+      return { ...node, children }
+    }
+    return { ...node }
+  })
+}
+
+/* ==================== 原有接口（动态路由用） ==================== */
+
 /**
  * 从后端获取动态路由/菜单数据（模拟）
  * 根据当前登录用户的角色返回不同的菜单数据
@@ -375,9 +510,9 @@ export function getMenuList() {
   let menus: MenuItem[] = []
 
   if (roles.includes('admin')) {
-    // 管理员：所有权限
-    menus = adminMenus
-    console.log('Returning admin menus')
+    // 管理员：从可维护的 sysMenuList 实时转换
+    menus = sysMenusToMenuItems(sysMenuList)
+    console.log('Returning admin menus from sysMenuList')
   } else if (roles.includes('user')) {
     // 普通用户：有限权限
     menus = userMenus
@@ -396,6 +531,103 @@ export function getMenuList() {
   return new Promise<{ data: MenuItem[] }>((resolve) => {
     setTimeout(() => {
       resolve({ data: menus })
-    }, 300) // 模拟 300ms 网络延迟
+    }, 300)
+  })
+}
+
+/* ==================== 菜单管理 CRUD 接口 ==================== */
+
+/**
+ * 获取菜单树（用于菜单管理页面）
+ */
+export function getMenuTree(params?: { title?: string; status?: string }): Promise<SysMenu[]> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      let flatList = flattenSysMenus(sysMenuList)
+      if (params?.title) {
+        const k = params.title.toLowerCase()
+        flatList = flatList.filter(
+          (m) => m.title.toLowerCase().includes(k) || m.path.toLowerCase().includes(k)
+        )
+      }
+      if (params?.status) {
+        flatList = flatList.filter((m) => m.status === params.status)
+      }
+      const tree = buildSysMenuTree(flatList)
+      resolve(tree)
+    }, 300)
+  })
+}
+
+/**
+ * 新增菜单
+ */
+export function createMenu(
+  data: Omit<SysMenu, 'id' | 'createTime' | 'children'>
+): Promise<SysMenu> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const payload = { ...data, parentId: data.parentId ?? null }
+      const newMenu: SysMenu = {
+        ...payload,
+        id: sysMenuId++,
+        createTime: new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-'),
+        children: undefined,
+      }
+      const flatList = flattenSysMenus(sysMenuList)
+      flatList.push(newMenu)
+      sysMenuList = buildSysMenuTree(flatList)
+      resolve(newMenu)
+    }, 300)
+  })
+}
+
+/**
+ * 更新菜单
+ */
+export function updateMenu(
+  id: number,
+  data: Partial<Omit<SysMenu, 'id' | 'createTime' | 'children'>>
+): Promise<SysMenu> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const flatList = flattenSysMenus(sysMenuList)
+      const target = flatList.find((m) => m.id === id)
+      if (!target) return reject(new Error('菜单不存在'))
+      const payload = { ...data, parentId: data.parentId ?? null }
+      Object.assign(target, payload)
+      sysMenuList = buildSysMenuTree(flatList)
+      resolve(target)
+    }, 300)
+  })
+}
+
+/**
+ * 删除菜单（级联删除子菜单）
+ */
+export function deleteMenu(id: number): Promise<void> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const flatList = flattenSysMenus(sysMenuList)
+      const target = flatList.find((m) => m.id === id)
+      if (!target) return reject(new Error('菜单不存在'))
+
+      // 收集所有要删除的节点 id（包含子孙）
+      const idsToDelete = new Set<number>([id])
+      let changed = true
+      while (changed) {
+        changed = false
+        flatList.forEach((m) => {
+          if (m.parentId != null && idsToDelete.has(m.parentId) && !idsToDelete.has(m.id)) {
+            idsToDelete.add(m.id)
+            changed = true
+          }
+        })
+      }
+
+      const remaining = flatList.filter((m) => !idsToDelete.has(m.id))
+      sysMenuList = buildSysMenuTree(remaining)
+      resolve()
+    }, 300)
   })
 }

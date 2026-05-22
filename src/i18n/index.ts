@@ -27,12 +27,6 @@ const i18n = createI18n({
 export function setLocale(lang: LocaleType) {
   i18n.global.locale.value = lang
   localStorage.setItem('app-locale', lang)
-  // 同步 Element Plus 语言
-  const elLangMap: Record<LocaleType, any> = {
-    'zh-CN': undefined, // Element Plus 默认就是中文
-    'zh-TW': undefined,
-    'en-US': undefined,
-  }
   // 动态导入 Element Plus 语言包
   const elLocaleImportMap: Record<LocaleType, () => Promise<any>> = {
     'zh-CN': () => import('element-plus/dist/locale/zh-cn.mjs'),

@@ -22,4 +22,9 @@ app.use(i18n)
 app.mount('#app')
 
 import { hidePageLoading } from './utils/loading'
+import { permission as vPermission, role as vRole } from './directives/permission'
+
+app.directive('permission', vPermission)
+app.directive('role', vRole)
+
 hidePageLoading()
