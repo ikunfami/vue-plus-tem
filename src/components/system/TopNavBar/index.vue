@@ -96,11 +96,11 @@
         </div>
         <template #dropdown>
           <el-dropdown-menu>
-            <el-dropdown-item>
+            <el-dropdown-item @click="router.push('/profile')">
               <el-icon><User /></el-icon>
               {{ $t('navbar.personalCenter') }}
             </el-dropdown-item>
-            <el-dropdown-item>
+            <el-dropdown-item @click="router.push('/profile/settings')">
               <el-icon><Setting /></el-icon>
               {{ $t('navbar.personalSettings') }}
             </el-dropdown-item>
@@ -194,6 +194,7 @@ const { t } = useI18n()
 const userStore = useUserStore()
 
 const route = useRoute()
+const router = useRouter()
 const app = useAppStore()
 
 // 面包屑列表

@@ -32,6 +32,7 @@ export default {
     user: 'User Management',
     role: 'Role Management',
     menu: 'Menu Management',
+    permission: 'Permission Management',
     dept: 'Department Management',
     log: 'Log Management',
     operationLog: 'Operation Log',

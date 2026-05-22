@@ -32,6 +32,7 @@ export default {
     user: '使用者管理',
     role: '角色管理',
     menu: '選單管理',
+    permission: '權限管理',
     dept: '部門管理',
     log: '日誌管理',
     operationLog: '操作日誌',

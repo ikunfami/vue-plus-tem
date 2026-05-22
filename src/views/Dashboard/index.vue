@@ -6,8 +6,4 @@
 
 <script setup lang="ts"></script>
 
-<style scoped lang="scss">
-.page-container {
-  padding: 20px;
-}
-</style>
+<style scoped lang="scss"></style>

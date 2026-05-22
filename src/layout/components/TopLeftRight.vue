@@ -24,6 +24,7 @@ const titleMap: Record<string, string> = {
   用户管理: 'menu.user',
   角色管理: 'menu.role',
   菜单管理: 'menu.menu',
+  权限管理: 'menu.permission',
   部门管理: 'menu.dept',
   日志管理: 'menu.log',
   操作日志: 'menu.operationLog',

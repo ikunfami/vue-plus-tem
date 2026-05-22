@@ -84,6 +84,13 @@ const adminMenus: MenuItem[] = [
         icon: 'Menu',
       },
       {
+        path: '/system/permission',
+        name: 'Permission',
+        component: 'views/System/Permission/index',
+        title: '权限管理',
+        icon: 'Lock',
+      },
+      {
         path: '/system/dept',
         name: 'Dept',
         component: 'views/System/Dept/index',

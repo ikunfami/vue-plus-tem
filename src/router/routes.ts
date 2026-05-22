@@ -4,6 +4,8 @@ import Home from '@/views/Home/index.vue'
 import Login from '@/views/Login/index.vue'
 import Register from '@/views/Register/index.vue'
 import Gateway from '@/views/Gateway/index.vue'
+import Profile from '@/views/Profile/index.vue'
+import ProfileSettings from '@/views/Profile/Settings/index.vue'
 import NotFound from '@/views/404/index.vue'
 
 /**
@@ -45,6 +47,24 @@ export const constantRoutes: RouteRecordRaw[] = [
     meta: {
       title: '首页',
       icon: 'HomeFilled',
+    },
+  },
+  {
+    path: '/profile',
+    name: 'Profile',
+    component: Profile,
+    meta: {
+      title: '个人中心',
+      hidden: true,
+    },
+  },
+  {
+    path: '/profile/settings',
+    name: 'ProfileSettings',
+    component: ProfileSettings,
+    meta: {
+      title: '个人设置',
+      hidden: true,
     },
   },
   {
