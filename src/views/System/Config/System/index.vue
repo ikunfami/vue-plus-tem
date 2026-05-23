@@ -125,6 +125,13 @@
               <el-switch v-model="app.showGlobalSearch" />
             </el-form-item>
           </el-col>
+          <el-col :span="8">
+            <el-form-item label="显示刷新按钮">
+              <el-switch v-model="app.showRefreshButton" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
           <el-col v-if="app.showGlobalSearch" :span="8">
             <el-form-item label="搜索框样式">
               <el-select v-model="app.globalSearchStyle" style="width: 100%">
@@ -162,11 +169,6 @@
           <el-col :span="8">
             <el-form-item label="启用错误上报">
               <el-switch v-model="app.features.enableErrorReporting" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="8">
-            <el-form-item label="启用 Mock 数据">
-              <el-switch v-model="app.features.useMock" />
             </el-form-item>
           </el-col>
           <el-col :span="8">

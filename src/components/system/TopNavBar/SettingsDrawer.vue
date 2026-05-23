@@ -104,6 +104,10 @@
             <span>显示全局搜索</span>
             <el-switch v-model="app.showGlobalSearch" size="small" />
           </div>
+          <div class="settings-switch-item">
+            <span>显示刷新按钮</span>
+            <el-switch v-model="app.showRefreshButton" size="small" />
+          </div>
         </div>
       </div>
 

@@ -82,6 +82,9 @@ export const useAppStore = defineStore(
     // 全局搜索样式
     const globalSearchStyle = ref<'icon' | 'input'>(config.app.globalSearchStyle)
 
+    // 是否显示刷新按钮
+    const showRefreshButton = ref(config.app.showRefreshButton)
+
     // 系统版本
     const version = ref(config.app.version)
 
@@ -177,6 +180,11 @@ export const useAppStore = defineStore(
       globalSearchStyle.value = val
     }
 
+    // 设置是否显示刷新按钮
+    function setShowRefreshButton(val: boolean) {
+      showRefreshButton.value = val
+    }
+
     // 设置功能开关
     function setFeatures(val: typeof config.features) {
       features.value = { ...val }
@@ -215,6 +223,7 @@ export const useAppStore = defineStore(
       showSidebarCollapseButton.value = config.app.showSidebarCollapseButton
       showGlobalSearch.value = config.app.showGlobalSearch
       globalSearchStyle.value = config.app.globalSearchStyle
+      showRefreshButton.value = config.app.showRefreshButton
       version.value = config.app.version
       features.value = { ...config.features }
       message.value = { ...config.message }
@@ -250,6 +259,7 @@ export const useAppStore = defineStore(
       showSidebarCollapseButton,
       showGlobalSearch,
       globalSearchStyle,
+      showRefreshButton,
       version,
       features,
       message,
@@ -270,6 +280,7 @@ export const useAppStore = defineStore(
       setShowSidebarCollapseButton,
       setShowGlobalSearch,
       setGlobalSearchStyle,
+      setShowRefreshButton,
       setFeatures,
       setMessage,
       setPagination,

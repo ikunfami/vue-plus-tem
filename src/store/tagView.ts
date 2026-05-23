@@ -39,6 +39,13 @@ export const useTagViewStore = defineStore(
       } else {
         visitedViews.value.push(tag)
       }
+
+      // 确保首页始终放在第一位
+      const homeIndex = visitedViews.value.findIndex((v) => v.path === '/home')
+      if (homeIndex > 0) {
+        const [homeTag] = visitedViews.value.splice(homeIndex, 1)
+        visitedViews.value.unshift(homeTag)
+      }
       // 添加到缓存
       if (name && !cachedViews.value.includes(name as string)) {
         if (!view.meta?.noCache) {

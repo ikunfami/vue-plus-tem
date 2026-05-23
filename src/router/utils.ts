@@ -1,5 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
-import type { MenuItem } from '@/api/menu'
+import type { MenuItem } from '@/api'
 
 /**
  * 使用 Vite 的 import.meta.glob 预加载所有视图组件

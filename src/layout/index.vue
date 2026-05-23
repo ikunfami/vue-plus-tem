@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, provide, nextTick } from 'vue'
 import { useAppStore } from '@/store'
 import { useTagViewStore } from '@/store/tagView'
 import LeftTopBottom from './components/LeftTopBottom.vue'
@@ -18,11 +18,21 @@ const layoutMap = {
 const currentLayout = computed(() => {
   return layoutMap[app.layoutType] || LeftTopBottom
 })
+
+// 页面刷新
+const isRouterShow = ref(true)
+const refreshPage = () => {
+  isRouterShow.value = false
+  nextTick(() => {
+    isRouterShow.value = true
+  })
+}
+provide('refreshPage', refreshPage)
 </script>
 
 <template>
   <component :is="currentLayout">
-    <router-view v-slot="{ Component, route }">
+    <router-view v-slot="{ Component, route }" v-if="isRouterShow">
       <keep-alive :include="tagViewStore.cachedViews">
         <component :is="Component" :key="route.path" />
       </keep-alive>

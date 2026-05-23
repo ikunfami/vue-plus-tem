@@ -65,6 +65,8 @@ export interface AppConfig {
     showGlobalSearch: boolean
     /** 全局搜索样式：icon 图标按钮 / input 输入框 */
     globalSearchStyle: 'icon' | 'input'
+    /** 是否显示刷新按钮 */
+    showRefreshButton: boolean
   }
 
   /**
@@ -95,8 +97,6 @@ export interface AppConfig {
     enableAutoRefreshToken: boolean
     /** 是否启用错误日志上报 */
     enableErrorReporting: boolean
-    /** 是否启用 Mock 数据 */
-    useMock: boolean
     /** 是否启用调试模式 */
     debug: boolean
   }
@@ -177,6 +177,7 @@ export const config: AppConfig = {
     showSidebarCollapseButton: true,
     showGlobalSearch: true,
     globalSearchStyle: 'icon' as 'icon' | 'input',
+    showRefreshButton: true,
   },
 
   routes: {
@@ -193,7 +194,6 @@ export const config: AppConfig = {
     enableRouteGuard: true,
     enableAutoRefreshToken: false,
     enableErrorReporting: false,
-    useMock: import.meta.env.VITE_USE_MOCK === 'true',
     debug: import.meta.env.VITE_DEBUG === 'true',
   },
 

@@ -224,6 +224,14 @@
             </div>
             <el-switch v-model="app.showGlobalSearch" />
           </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示刷新按钮</div>
+              <div class="personalization-desc">控制顶部是否显示页面刷新按钮</div>
+            </div>
+            <el-switch v-model="app.showRefreshButton" />
+          </div>
           <el-divider v-if="app.showGlobalSearch" />
           <div v-if="app.showGlobalSearch" class="personalization-item">
             <div class="personalization-info">

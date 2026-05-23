@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import type { MenuItem } from '@/api/menu'
+import type { MenuItem } from '@/api'
 
 export const useMenuStore = defineStore(
   'menu',

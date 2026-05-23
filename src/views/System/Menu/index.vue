@@ -32,17 +32,24 @@
     <!-- 表格区域 -->
     <el-card shadow="never" class="table-card">
       <div class="table-toolbar">
-        <el-button type="primary" :icon="Plus" @click="handleAdd()">新增菜单</el-button>
-        <el-button :icon="Refresh" @click="loadList">刷新</el-button>
+        <div>
+          <el-button type="primary" :icon="Plus" @click="handleAdd()">新增菜单</el-button>
+          <el-button :icon="Refresh" @click="loadList">刷新</el-button>
+        </div>
+        <div>
+          <el-button :icon="Expand" @click="expandAll">展开全部</el-button>
+          <el-button :icon="Fold" @click="collapseAll">折叠全部</el-button>
+        </div>
       </div>
 
       <el-table
+        ref="tableRef"
         v-loading="loading"
         :data="tableData"
         row-key="id"
         stripe
         border
-        default-expand-all
+        :default-expand-all="isExpandAll"
         :tree-props="{ children: 'children' }"
       >
         <el-table-column prop="title" label="菜单名称" min-width="180">
@@ -64,17 +71,39 @@
           </template>
         </el-table-column>
         <el-table-column prop="sort" label="排序" width="70" align="center" />
-        <el-table-column prop="status" label="状态" width="80" align="center">
+        <el-table-column prop="status" label="状态" width="100" align="center">
           <template #default="{ row }">
-            <el-tag :type="row.status === 'active' ? 'success' : 'danger'" size="small">
-              {{ row.status === 'active' ? '启用' : '禁用' }}
-            </el-tag>
+            <el-switch
+              v-model="row.status"
+              active-value="active"
+              inactive-value="inactive"
+              inline-prompt
+              active-text="启"
+              inactive-text="禁"
+              style="--el-switch-on-color: #67c23a; --el-switch-off-color: #f56c6c"
+              @change="handleStatusChange(row, $event)"
+            />
+          </template>
+        </el-table-column>
+        <el-table-column prop="keepAlive" label="缓存" width="80" align="center">
+          <template #default="{ row }">
+            <el-tag v-if="row.keepAlive" type="success" size="small">是</el-tag>
+            <el-tag v-else type="info" size="small">否</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="permission" label="权限标识" width="140" show-overflow-tooltip />
+        <el-table-column prop="createTime" label="创建时间" width="170" />
         <el-table-column label="操作" width="220" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" :icon="Plus" @click="handleAdd(row.id)">新增</el-button>
+            <el-button
+              v-if="row.menuType !== 'button'"
+              link
+              type="primary"
+              :icon="Plus"
+              @click="handleAdd(row.id)"
+            >
+              新增
+            </el-button>
             <el-button link type="primary" :icon="Edit" @click="handleEdit(row)">编辑</el-button>
             <el-button link type="danger" :icon="Delete" @click="handleDelete(row)">删除</el-button>
           </template>
@@ -86,8 +115,9 @@
     <el-dialog
       v-model="dialogVisible"
       :title="isEdit ? '编辑菜单' : '新增菜单'"
-      width="560px"
+      width="600px"
       :close-on-click-modal="false"
+      destroy-on-close
     >
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
         <el-form-item label="上级菜单">
@@ -112,7 +142,7 @@
           <el-input v-model="form.title" placeholder="请输入菜单标题" />
         </el-form-item>
         <el-form-item label="路由名称" prop="name">
-          <el-input v-model="form.name" placeholder="请输入路由名称（英文）" />
+          <el-input v-model="form.name" placeholder="请输入路由名称（英文，如 SystemUser）" />
         </el-form-item>
         <el-form-item label="路由路径" prop="path">
           <el-input v-model="form.path" placeholder="请输入路由路径，如 /system/user" />
@@ -130,6 +160,12 @@
           <el-radio-group v-model="form.hidden">
             <el-radio :label="false">显示</el-radio>
             <el-radio :label="true">隐藏</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item v-if="form.menuType === 'menu'" label="页面缓存">
+          <el-radio-group v-model="form.keepAlive">
+            <el-radio :label="true">是</el-radio>
+            <el-radio :label="false">否</el-radio>
           </el-radio-group>
         </el-form-item>
         <el-form-item label="状态" prop="status">
@@ -154,10 +190,19 @@
 </template>
 
 <script setup lang="ts">
-import { msgSuccess } from '@/utils/message'
-import { ref, reactive, onMounted, computed } from 'vue'
-import { Search, RefreshRight, Plus, Edit, Delete, Refresh } from '@element-plus/icons-vue'
-import { getMenuTree, createMenu, updateMenu, deleteMenu, type SysMenu } from '@/api/menu'
+import { msgSuccess, msgError } from '@/utils/message'
+import { ref, reactive, onMounted, computed, nextTick } from 'vue'
+import {
+  Search,
+  RefreshRight,
+  Plus,
+  Edit,
+  Delete,
+  Refresh,
+  Expand,
+  Fold,
+} from '@element-plus/icons-vue'
+import { getMenuTree, createMenu, updateMenu, deleteMenu, type SysMenu } from '@/api'
 import { ElMessageBox } from 'element-plus'
 import * as icons from '@element-plus/icons-vue'
 
@@ -172,6 +217,8 @@ const searchForm = reactive({
 // 表格数据
 const loading = ref(false)
 const tableData = ref<SysMenu[]>([])
+const tableRef = ref<any>(null)
+const isExpandAll = ref(true)
 
 const loadList = async () => {
   loading.value = true
@@ -196,9 +243,39 @@ const handleReset = () => {
   loadList()
 }
 
+const expandAll = () => {
+  isExpandAll.value = true
+  nextTick(() => {
+    tableData.value.forEach((row) => {
+      tableRef.value?.toggleRowExpansion(row, true)
+    })
+  })
+}
+
+const collapseAll = () => {
+  isExpandAll.value = false
+  nextTick(() => {
+    tableData.value.forEach((row) => {
+      tableRef.value?.toggleRowExpansion(row, false)
+    })
+  })
+}
+
 onMounted(() => {
   loadList()
 })
+
+// 状态快捷切换
+const handleStatusChange = async (row: SysMenu, val: string) => {
+  try {
+    await updateMenu(row.id, { status: val as 'active' | 'inactive' })
+    msgSuccess('状态更新成功')
+  } catch {
+    // 失败时回滚状态
+    row.status = val === 'active' ? 'inactive' : 'active'
+    msgError('状态更新失败')
+  }
+}
 
 // 弹窗表单
 const dialogVisible = ref(false)
@@ -298,8 +375,27 @@ const handleSubmit = async () => {
   }
 }
 
+// 计算子节点数量（用于删除提示）
+const countChildren = (row: SysMenu): number => {
+  let count = 0
+  const walk = (nodes: SysMenu[]) => {
+    nodes.forEach((n) => {
+      count++
+      if (n.children && n.children.length > 0) {
+        walk(n.children)
+      }
+    })
+  }
+  if (row.children && row.children.length > 0) {
+    walk(row.children)
+  }
+  return count
+}
+
 const handleDelete = (row: SysMenu) => {
-  ElMessageBox.confirm(`确定删除菜单 "${row.title}" 吗？`, '提示', {
+  const childCount = countChildren(row)
+  const tip = childCount > 0 ? `（将同步删除其下 ${childCount} 个子菜单）` : ''
+  ElMessageBox.confirm(`确定删除菜单 "${row.title}" 吗？${tip}`, '提示', {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'warning',
@@ -338,6 +434,9 @@ const menuTreeOptions = computed(() => {
 
   .table-card {
     .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 16px;
     }
   }

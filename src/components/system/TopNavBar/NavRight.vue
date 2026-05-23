@@ -21,6 +21,13 @@
       </div>
     </template>
 
+    <!-- 刷新页面 -->
+    <el-tooltip v-if="app.showRefreshButton" content="刷新页面" placement="bottom">
+      <el-button text @click="handleRefresh">
+        <el-icon><Refresh /></el-icon>
+      </el-button>
+    </el-tooltip>
+
     <!-- 文档链接 -->
     <el-tooltip :content="$t('navbar.doc')" placement="bottom">
       <el-button text @click="handleDoc">
@@ -154,6 +161,7 @@ import {
   Tools,
   Switch,
   Search,
+  Refresh,
 } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
@@ -164,6 +172,12 @@ const userStore = useUserStore()
 const emit = defineEmits<{
   'open-search': []
 }>()
+
+// 刷新页面
+const refreshPage = inject<() => void>('refreshPage')
+const handleRefresh = () => {
+  refreshPage?.()
+}
 
 // 系统设置抽屉
 const settingsVisible = ref(false)

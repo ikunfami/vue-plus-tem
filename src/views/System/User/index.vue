@@ -45,6 +45,7 @@
     <el-card shadow="never" class="table-card">
       <div class="table-toolbar">
         <el-button type="primary" :icon="Plus" @click="handleAdd">新增用户</el-button>
+        <el-button :icon="Refresh" @click="loadList">刷新</el-button>
       </div>
 
       <el-table v-loading="loading" :data="tableData" stripe border>
@@ -63,11 +64,18 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="status" label="状态" width="90">
+        <el-table-column prop="status" label="状态" width="100" align="center">
           <template #default="{ row }">
-            <el-tag :type="row.status === 'active' ? 'success' : 'danger'" size="small">
-              {{ row.status === 'active' ? '启用' : '禁用' }}
-            </el-tag>
+            <el-switch
+              v-model="row.status"
+              active-value="active"
+              inactive-value="inactive"
+              inline-prompt
+              active-text="启"
+              inactive-text="禁"
+              style="--el-switch-on-color: #67c23a; --el-switch-off-color: #f56c6c"
+              @change="handleStatusChange(row, $event)"
+            />
           </template>
         </el-table-column>
         <el-table-column prop="createTime" label="创建时间" width="170" />
@@ -98,6 +106,7 @@
       :title="isEdit ? '编辑用户' : '新增用户'"
       width="520px"
       :close-on-click-modal="false"
+      destroy-on-close
     >
       <el-form ref="formRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="用户名" prop="username">
@@ -135,10 +144,10 @@
 </template>
 
 <script setup lang="ts">
-import { msgSuccess } from '@/utils/message'
+import { msgSuccess, msgError } from '@/utils/message'
 import { ref, reactive, onMounted } from 'vue'
-import { Search, RefreshRight, Plus, Edit, Delete } from '@element-plus/icons-vue'
-import { getUserList, createUser, updateUser, deleteUser, type SystemUser } from '@/api/user'
+import { Search, RefreshRight, Plus, Edit, Delete, Refresh } from '@element-plus/icons-vue'
+import { getUserList, createUser, updateUser, deleteUser, type SystemUser } from '@/api'
 import { ElMessageBox } from 'element-plus'
 
 // 搜索表单
@@ -208,6 +217,17 @@ const handlePageChange = (val: number) => {
 onMounted(() => {
   loadList()
 })
+
+// 状态快捷切换
+const handleStatusChange = async (row: SystemUser, val: string) => {
+  try {
+    await updateUser(row.id, { status: val as 'active' | 'inactive' })
+    msgSuccess('状态更新成功')
+  } catch {
+    row.status = val === 'active' ? 'inactive' : 'active'
+    msgError('状态更新失败')
+  }
+}
 
 // 弹窗表单
 const dialogVisible = ref(false)
@@ -309,6 +329,9 @@ const handleDelete = (row: SystemUser) => {
 
   .table-card {
     .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 16px;
     }
   }

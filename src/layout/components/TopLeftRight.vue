@@ -3,7 +3,7 @@ import * as icons from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { useMenuStore } from '@/store/menu'
 import { useAppStore } from '@/store/app'
-import type { MenuItem } from '@/api/menu'
+import type { MenuItem } from '@/api'
 import TopNavBar from '@/components/system/TopNavBar/index.vue'
 import TagView from '@/components/system/TagView/index.vue'
 

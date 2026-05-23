@@ -32,7 +32,12 @@
     <!-- 表格区域 -->
     <el-card shadow="never" class="table-card">
       <div class="table-toolbar">
-        <el-button type="primary" :icon="Plus" @click="handleAdd">新增角色</el-button>
+        <div>
+          <el-button type="primary" :icon="Plus" @click="handleAdd">新增角色</el-button>
+        </div>
+        <div>
+          <el-button :icon="Refresh" @click="loadList">刷新</el-button>
+        </div>
       </div>
 
       <el-table v-loading="loading" :data="tableData" stripe border>
@@ -49,11 +54,18 @@
             </el-space>
           </template>
         </el-table-column>
-        <el-table-column prop="status" label="状态" width="90">
+        <el-table-column prop="status" label="状态" width="100" align="center">
           <template #default="{ row }">
-            <el-tag :type="row.status === 'active' ? 'success' : 'danger'" size="small">
-              {{ row.status === 'active' ? '启用' : '禁用' }}
-            </el-tag>
+            <el-switch
+              v-model="row.status"
+              active-value="active"
+              inactive-value="inactive"
+              inline-prompt
+              active-text="启"
+              inactive-text="禁"
+              style="--el-switch-on-color: #67c23a; --el-switch-off-color: #f56c6c"
+              @change="handleStatusChange(row, $event)"
+            />
           </template>
         </el-table-column>
         <el-table-column prop="createTime" label="创建时间" width="170" />
@@ -84,6 +96,7 @@
       :title="isEdit ? '编辑角色' : '新增角色'"
       width="560px"
       :close-on-click-modal="false"
+      destroy-on-close
     >
       <el-form ref="formRef" :model="form" :rules="rules" label-width="90px">
         <el-form-item label="角色名称" prop="name">
@@ -123,9 +136,9 @@
 </template>
 
 <script setup lang="ts">
-import { msgSuccess } from '@/utils/message'
+import { msgSuccess, msgError } from '@/utils/message'
 import { ref, reactive, onMounted, computed } from 'vue'
-import { Search, RefreshRight, Plus, Edit, Delete } from '@element-plus/icons-vue'
+import { Search, RefreshRight, Plus, Edit, Delete, Refresh } from '@element-plus/icons-vue'
 import {
   getRoleList,
   createRole,
@@ -133,7 +146,7 @@ import {
   deleteRole,
   permissionOptions,
   type RoleItem,
-} from '@/api/role'
+} from '@/api'
 import { ElMessageBox } from 'element-plus'
 
 // 搜索表单
@@ -271,6 +284,17 @@ const handleSubmit = async () => {
   }
 }
 
+// 状态快捷切换
+const handleStatusChange = async (row: RoleItem, val: string) => {
+  try {
+    await updateRole(row.id, { status: val as 'active' | 'inactive' })
+    msgSuccess('状态更新成功')
+  } catch {
+    row.status = val === 'active' ? 'inactive' : 'active'
+    msgError('状态更新失败')
+  }
+}
+
 const handleDelete = (row: RoleItem) => {
   ElMessageBox.confirm(`确定删除角色 "${row.name}" 吗？`, '提示', {
     confirmButtonText: '确定',
@@ -296,6 +320,9 @@ const handleDelete = (row: RoleItem) => {
 
   .table-card {
     .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 16px;
     }
   }

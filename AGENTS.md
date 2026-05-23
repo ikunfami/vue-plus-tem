@@ -132,6 +132,8 @@ vuePlusTemplate/
 
 ### 3.5 HTTP 请求
 - 统一使用 `src/utils/request.ts` 封装的实例。
+- API 层已按模块拆分：`user/`、`menu/`、`permission/`、`role/`，统一从 `src/api/index.ts` 导出。
+- **Mock 数据**：项目集成了 `vite-plugin-mock`，本地开发时可通过环境变量 `VITE_USE_MOCK=true` 启用 `/mock` 目录下的模拟接口，无需后端即可联调。
 - 已配置：
   - `baseURL` 读取环境变量 `import.meta.env.VITE_API_BASE_URL`
   - 请求拦截器自动注入 `Bearer token`（从 `localStorage` 取 `token`）
@@ -226,7 +228,9 @@ npm run format
 8. **Element Plus 组件使用** —— Element Plus 组件（如 `<el-button>`、`<el-card>` 等）和反馈类 API（如 `ElMessage.success()`、`ElMessageBox.confirm()`）均已通过 `unplugin-vue-components` / `unplugin-auto-import` 自动按需导入，**无需手动 `import` 组件或样式**。图标（如 `Plus`、`Search`）如直接在模板或 `<script setup>` 中使用，同样会自动导入；若需在 JS 中显式引用（如 `:icon="Plus"`），则需手动 `import { Plus } from '@element-plus/icons-vue'`。
 9. **自定义图标共享** —— 自定义图标通过 `useCustomIconStore` 统一管理，数据持久化到 `localStorage`（key：`vue_plus_custom_icons`）。`IconSelect` 组件与图标管理页面共享同一状态，增删改后自动同步刷新。
 10. **全局搜索配置** —— `showGlobalSearch` / `globalSearchStyle` 等配置项在 `config/index.ts` 定义，由 `app.ts` store 管理，同步作用于顶部导航栏、系统设置抽屉、系统配置页面和个人设置个性化板块。
+11. **登录页测试账号** —— 登录页右侧悬浮按钮可唤起测试账号 Dialog，点击卡片自动填充用户名密码并提示切换成功。
+12. **TagView 首页置顶** —— 多标签页中首页始终排在第一位；若标签栏中无首页，路由切换后会自动添加。
 
 ---
 
-> 最后更新：2026-05-23（新增 customIcon store / 全局搜索 / 配置多入口同步；修复自定义图标悬停编辑图标缺失与选择器刷新问题）
+> 最后更新：2026-05-24（新增登录页测试账号悬浮按钮 / TagView 首页置顶 / Mock 数据服务；完善系统管理页面（用户/角色/权限/菜单）；API 层重构简化）

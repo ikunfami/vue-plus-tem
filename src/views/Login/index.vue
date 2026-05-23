@@ -1,5 +1,47 @@
 <template>
   <div class="login-container">
+    <!-- 测试账号悬浮按钮 -->
+    <div class="test-account-float" @click="dialogVisible = true">
+      <el-icon :size="20"><QuestionFilled /></el-icon>
+      <span>账号</span>
+    </div>
+
+    <!-- 测试账号 Dialog -->
+    <el-dialog
+      v-model="dialogVisible"
+      title="测试账号"
+      width="420px"
+      align-center
+      :close-on-click-modal="true"
+    >
+      <div class="account-list">
+        <div
+          v-for="item in accountList"
+          :key="item.name"
+          class="account-card"
+          @click="fillAccount(item)"
+        >
+          <div class="account-avatar">
+            {{ item.name[0].toUpperCase() }}
+          </div>
+          <div class="account-info">
+            <div class="account-name-row">
+              <span class="account-name">{{ item.name }}</span>
+              <span class="account-type">{{ item.type }}</span>
+            </div>
+            <div class="account-desc">{{ item.desc }}</div>
+          </div>
+          <div class="account-pwd">
+            <div class="pwd-label">密码</div>
+            <div class="pwd-value">{{ item.pwd }}</div>
+          </div>
+        </div>
+      </div>
+      <template #footer>
+        <el-button type="primary" @click="dialogVisible = false">知道了</el-button>
+      </template>
+    </el-dialog>
+
     <div class="login-box">
       <div class="login-header">
         <h2>用户登录</h2>
@@ -14,20 +56,6 @@
         size="large"
         @keyup.enter="handleLogin"
       >
-        <el-form-item>
-          <el-select
-            v-model="testAccount"
-            placeholder="请选择测试账号"
-            style="width: 100%"
-            clearable
-            @change="handleTestAccountChange"
-          >
-            <el-option label="管理员" value="admin" />
-            <el-option label="用户" value="user" />
-            <el-option label="测试" value="test" />
-          </el-select>
-        </el-form-item>
-
         <el-form-item prop="username">
           <el-input
             v-model="loginForm.username"
@@ -75,12 +103,27 @@
 
 <script setup lang="ts">
 import { msgError, msgSuccess } from '@/utils/message'
-import { ref, reactive } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { config } from '@/config'
+import { login, getUserInfo } from '@/api'
+import { QuestionFilled } from '@element-plus/icons-vue'
 
 import type { FormInstance, FormRules } from 'element-plus'
+
+const accountList = [
+  { name: 'admin', pwd: '123456', type: '管理员', desc: '拥有所有权限' },
+  { name: 'user', pwd: '123456', type: '普通用户', desc: '标准功能权限' },
+  { name: 'test', pwd: '123456', type: '测试账号', desc: '受限体验权限' },
+]
+
+const dialogVisible = ref(false)
+
+const fillAccount = (item: (typeof accountList)[0]) => {
+  loginForm.username = item.name
+  loginForm.password = item.pwd
+  dialogVisible.value = false
+  msgSuccess(`已切换为 ${item.name} 账号`)
+}
 
 const router = useRouter()
 const route = useRoute()
@@ -89,35 +132,13 @@ const userStore = useUserStore()
 // 加载状态
 const loading = ref(false)
 
-// 测试账号选择
-const testAccount = ref('')
-
-// 测试账号列表
-const testAccounts = [
-  { label: '管理员', value: 'admin', password: '123456' },
-  { label: '用户', value: 'user', password: '123456' },
-  { label: '测试', value: 'test', password: '123456' },
-]
-
-// 选择测试账号
-const handleTestAccountChange = (value: string) => {
-  const account = testAccounts.find((item) => item.value === value)
-  if (account) {
-    loginForm.username = account.value
-    loginForm.password = account.password
-  } else {
-    loginForm.username = ''
-    loginForm.password = ''
-  }
-}
-
 // 表单引用
 const loginFormRef = ref<FormInstance>()
 
 // 登录表单数据
 const loginForm = reactive({
-  username: '',
-  password: '',
+  username: 'admin',
+  password: '123456',
   remember: false,
 })
 
@@ -140,37 +161,27 @@ const handleLogin = async () => {
 
   loading.value = true
   try {
-    // 模拟登录成功，生成模拟 Token
-    const mockToken = `mock-token-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
-
-    // 设置 Token
-    userStore.setToken(mockToken)
-
-    // 设置模拟用户信息
-    // 根据用户名自动分配角色
-    let roles: string[] = ['user'] // 默认普通用户
-    let nickname = loginForm.username || '用户'
-
-    if (loginForm.username === 'admin') {
-      roles = ['admin']
-      nickname = '管理员'
-    } else if (loginForm.username === 'test') {
-      roles = ['test']
-      nickname = '测试用户'
-    } else if (loginForm.username.startsWith('user')) {
-      roles = ['user']
-      nickname = loginForm.username
-    }
-
-    userStore.setUserInfo({
-      id: '1',
+    // 第一步：调用登录接口获取 token
+    const res = await login({
       username: loginForm.username,
-      nickname: nickname,
-      avatar: '',
-      email: `${loginForm.username}@example.com`,
-      phone: '',
-      roles: roles,
-      permissions: roles.includes('admin') ? ['*'] : [],
+      password: loginForm.password,
+    })
+    // 保存 token
+    userStore.setToken(res.data.token)
+
+    // 第二步：携带 token 请求用户信息
+    const userInfo = await getUserInfo()
+
+    // 保存用户信息
+    userStore.setUserInfo({
+      id: String(userInfo.id ?? '1'),
+      username: userInfo.username ?? loginForm.username,
+      nickname: userInfo.nickname ?? loginForm.username,
+      avatar: userInfo.avatar ?? '',
+      email: userInfo.email ?? `${loginForm.username}@example.com`,
+      phone: userInfo.phone ?? '',
+      roles: userInfo.roles ?? ['user'],
+      permissions: userInfo.permissions ?? [],
     })
 
     msgSuccess('登录成功')
@@ -229,5 +240,122 @@ const handleLogin = async () => {
   .el-link {
     margin-left: 5px;
   }
+}
+
+.test-account-float {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 48px;
+  padding: 10px 6px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px 0 0 8px;
+  box-shadow: -2px 2px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  font-size: 12px;
+  color: #667eea;
+  font-weight: 500;
+  transition: all 0.3s;
+  z-index: 100;
+
+  &:hover {
+    background: #fff;
+    width: 54px;
+    color: #764ba2;
+  }
+}
+
+/* 测试账号卡片 */
+.account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f5f7fa;
+  border: 1px solid #e4e7ed;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #eef1f6;
+    border-color: var(--accent);
+    cursor: pointer;
+  }
+}
+
+.account-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.account-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.account-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #303133;
+}
+
+.account-type {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #e6e6ff;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.account-desc {
+  font-size: 13px;
+  color: #909399;
+}
+
+.account-pwd {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.pwd-label {
+  font-size: 12px;
+  color: #909399;
+  margin-bottom: 2px;
+}
+
+.pwd-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #606266;
+  font-family: monospace;
 }
 </style>

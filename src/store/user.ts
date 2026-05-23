@@ -24,6 +24,7 @@ export const useUserStore = defineStore(
 
     function setToken(newToken: string) {
       token.value = newToken
+      localStorage.setItem('token', newToken)
     }
 
     function setUserInfo(info: Partial<typeof userInfo.value>) {
@@ -32,6 +33,7 @@ export const useUserStore = defineStore(
 
     function logout() {
       token.value = ''
+      localStorage.removeItem('token')
       userInfo.value = {
         id: '',
         username: '',

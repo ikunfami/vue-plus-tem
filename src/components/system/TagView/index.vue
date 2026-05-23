@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted, inject } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/store'
@@ -154,11 +154,16 @@ function getMenuItems(tag: TagView): ContextMenuItem[] {
   return items
 }
 
+const refreshPage = inject<() => void>('refreshPage')
+
 function refreshTag(tag: TagView) {
-  router.replace({
-    path: '/redirect' + tag.fullPath,
-    query: tag.query,
-  })
+  if (isActive(tag)) {
+    refreshPage?.()
+  } else {
+    router.push({ path: tag.fullPath, query: tag.query }).then(() => {
+      setTimeout(() => refreshPage?.(), 0)
+    })
+  }
 }
 
 function closeAllTags() {

@@ -4,6 +4,7 @@ import { resolve } from 'path'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+import { viteMockServe } from 'vite-plugin-mock'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -25,6 +26,11 @@ export default defineConfig(({ mode }) => {
         resolvers: [ElementPlusResolver({ importStyle: false })],
         dts: 'src/components.d.ts',
       }),
+      viteMockServe({
+        mockPath: 'mock',
+        enable: env.VITE_USE_MOCK === 'true',
+        watchFiles: true,
+      }),
     ],
     resolve: {
       alias: {
@@ -45,7 +51,7 @@ export default defineConfig(({ mode }) => {
       open: true,
       proxy: {
         '/api': {
-          target: env.VITE_API_BASE_URL || 'http://localhost:8080',
+          target: 'http://localhost:8080',
           changeOrigin: true,
           // rewrite: (path) => path.replace(/^\/api/, ''),
         },

@@ -176,6 +176,8 @@ import {
   MoreFilled,
 } from '@element-plus/icons-vue'
 
+const router = useRouter()
+
 const activeTab = ref('app')
 
 const userInfo = ref({

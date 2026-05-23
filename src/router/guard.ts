@@ -2,7 +2,7 @@ import type { Router, RouteLocationNormalized } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { useMenuStore } from '@/store/menu'
 import { useTagViewStore } from '@/store/tagView'
-import { getMenuList } from '@/api/menu'
+import { getMenuList } from '@/api'
 import { generateRoutes } from './utils'
 import { notFoundRoute } from './routes'
 import { start, done } from '@/utils/progress'
@@ -139,6 +139,14 @@ export function setupRouterGuard(router: Router) {
     }
     // 添加标签视图
     const tagViewStore = useTagViewStore()
+
+    // 如果标签列表中还没有首页，自动添加首页
+    const homePath = config.routes.homePath
+    if (!tagViewStore.visitedViews.some((v) => v.path === homePath)) {
+      const homeRoute = router.resolve(homePath)
+      tagViewStore.addView(homeRoute as unknown as RouteLocationNormalized)
+    }
+
     tagViewStore.addView(to)
     tagViewStore.updateVisitedView(to)
   })
