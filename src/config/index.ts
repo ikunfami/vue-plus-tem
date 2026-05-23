@@ -61,6 +61,10 @@ export interface AppConfig {
     defaultTagViewStyle: 'default' | 'chrome'
     /** 是否显示侧边栏折叠按钮 */
     showSidebarCollapseButton: boolean
+    /** 是否显示全局搜索 */
+    showGlobalSearch: boolean
+    /** 全局搜索样式：icon 图标按钮 / input 输入框 */
+    globalSearchStyle: 'icon' | 'input'
   }
 
   /**
@@ -171,6 +175,8 @@ export const config: AppConfig = {
     showTagView: true,
     defaultTagViewStyle: 'default' as 'default' | 'chrome',
     showSidebarCollapseButton: true,
+    showGlobalSearch: true,
+    globalSearchStyle: 'icon' as 'icon' | 'input',
   },
 
   routes: {

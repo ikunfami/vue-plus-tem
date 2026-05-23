@@ -76,6 +76,12 @@ export const useAppStore = defineStore(
     // 是否显示侧边栏折叠按钮
     const showSidebarCollapseButton = ref(config.app.showSidebarCollapseButton)
 
+    // 是否显示全局搜索
+    const showGlobalSearch = ref(config.app.showGlobalSearch)
+
+    // 全局搜索样式
+    const globalSearchStyle = ref<'icon' | 'input'>(config.app.globalSearchStyle)
+
     // 系统版本
     const version = ref(config.app.version)
 
@@ -161,6 +167,16 @@ export const useAppStore = defineStore(
       showSidebarCollapseButton.value = val
     }
 
+    // 设置是否显示全局搜索
+    function setShowGlobalSearch(val: boolean) {
+      showGlobalSearch.value = val
+    }
+
+    // 设置全局搜索样式
+    function setGlobalSearchStyle(val: 'icon' | 'input') {
+      globalSearchStyle.value = val
+    }
+
     // 设置功能开关
     function setFeatures(val: typeof config.features) {
       features.value = { ...val }
@@ -197,6 +213,8 @@ export const useAppStore = defineStore(
       showTagView.value = config.app.showTagView
       tagViewStyle.value = config.app.defaultTagViewStyle
       showSidebarCollapseButton.value = config.app.showSidebarCollapseButton
+      showGlobalSearch.value = config.app.showGlobalSearch
+      globalSearchStyle.value = config.app.globalSearchStyle
       version.value = config.app.version
       features.value = { ...config.features }
       message.value = { ...config.message }
@@ -230,6 +248,8 @@ export const useAppStore = defineStore(
       showTagView,
       tagViewStyle,
       showSidebarCollapseButton,
+      showGlobalSearch,
+      globalSearchStyle,
       version,
       features,
       message,
@@ -248,6 +268,8 @@ export const useAppStore = defineStore(
       setShowTagView,
       setTagViewStyle,
       setShowSidebarCollapseButton,
+      setShowGlobalSearch,
+      setGlobalSearchStyle,
       setFeatures,
       setMessage,
       setPagination,

@@ -162,6 +162,30 @@
           <div class="personalization-group-title" style="margin-top: 24px">界面元素</div>
           <div class="personalization-item">
             <div class="personalization-info">
+              <div class="personalization-title">显示语言切换</div>
+              <div class="personalization-desc">控制顶部是否显示语言切换按钮</div>
+            </div>
+            <el-switch v-model="app.showLanguageSwitch" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示主题切换</div>
+              <div class="personalization-desc">控制顶部是否显示主题模式切换按钮</div>
+            </div>
+            <el-switch v-model="app.showThemeModeSwitch" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示全屏切换</div>
+              <div class="personalization-desc">控制顶部是否显示全屏切换按钮</div>
+            </div>
+            <el-switch v-model="app.showFullscreenSwitch" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
               <div class="personalization-title">显示面包屑</div>
               <div class="personalization-desc">控制是否显示顶部面包屑导航</div>
             </div>
@@ -191,6 +215,25 @@
               <div class="personalization-desc">控制左下角是否显示折叠侧边栏按钮</div>
             </div>
             <el-switch v-model="app.showSidebarCollapseButton" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示全局搜索</div>
+              <div class="personalization-desc">控制顶部是否显示全局搜索入口</div>
+            </div>
+            <el-switch v-model="app.showGlobalSearch" />
+          </div>
+          <el-divider v-if="app.showGlobalSearch" />
+          <div v-if="app.showGlobalSearch" class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">搜索框样式</div>
+              <div class="personalization-desc">切换全局搜索的展示样式</div>
+            </div>
+            <el-select v-model="app.globalSearchStyle" style="width: 160px">
+              <el-option label="图标按钮" value="icon" />
+              <el-option label="输入框" value="input" />
+            </el-select>
           </div>
 
           <!-- 语言 -->
@@ -439,6 +482,7 @@ const handleResetPersonalization = async () => {
   border-radius: 8px;
   border: 1px solid var(--border);
   overflow: hidden;
+  height: 100%;
 
   @media (max-width: 768px) {
     flex-direction: column;
@@ -484,6 +528,7 @@ const handleResetPersonalization = async () => {
   flex: 1;
   padding: 24px 32px;
   min-width: 0;
+  overflow-y: auto;
 }
 
 .settings-panel {

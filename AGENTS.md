@@ -63,7 +63,9 @@ vuePlusTemplate/
 │   │   ├── counter.ts         # 计数器示例 store
 │   │   ├── test.ts            # 测试 store
 │   │   ├── user.ts            # 用户状态（token/信息/权限/登出）
-│   │   └── menu.ts            # 菜单状态（动态路由菜单数据）
+│   │   ├── menu.ts            # 菜单状态（动态路由菜单数据）
+│   │   ├── tagView.ts         # 标签栏状态（缓存视图 / 访问记录）
+│   │   └── customIcon.ts      # 自定义图标状态（增删改 / localStorage 持久化）
 │   ├── layout/                # 布局组件
 │   │   ├── index.vue          # 动态布局入口（根据 app.layoutType 切换）
 │   │   ├── TopBottom.vue      # 顶部菜单 + 内容区
@@ -169,6 +171,7 @@ vuePlusTemplate/
 - **三种主题模式**：`light` / `dark` / `auto`，切换时有圆形扩散过渡动画（View Transition API）。
 - **动态主题色**：通过 `applyPrimaryColor()` 修改 `--el-color-primary*` 和 `--accent` 系列变量。
 - **动态背景色**：亮色模式内容区背景由 `appStore.defaultBackgroundColor` 控制（默认 `#F3F6FB`），通过 `applyBackgroundColor()` 应用到 `--bg` 变量；暗色模式下自动移除 `--bg` 内联样式，让 `:root.dark` 的暗色变量生效。面板（侧边栏/顶部）始终使用 `--panel-bg`（亮色 `#fff`）。
+- **全局搜索**：`app.showGlobalSearch` 控制是否显示，`app.globalSearchStyle` 控制样式（`icon` 图标按钮 / `input` 输入框），支持 `Ctrl+K` 快捷键唤起。配置同步在系统设置抽屉、系统配置页面和个人设置个性化板块。
 
 ### 4.3 TypeScript（`tsconfig.app.json`）
 - 继承 `@vue/tsconfig/tsconfig.dom.json`。
@@ -222,7 +225,8 @@ npm run format
 7. **路由历史模式** —— 使用 `createWebHistory`，部署到非根路径时需要配置 `BASE_URL`。
 8. **Element Plus 组件使用** —— Element Plus 组件（如 `<el-button>`、`<el-card>` 等）和反馈类 API（如 `ElMessage.success()`、`ElMessageBox.confirm()`）均已通过 `unplugin-vue-components` / `unplugin-auto-import` 自动按需导入，**无需手动 `import` 组件或样式**。图标（如 `Plus`、`Search`）如直接在模板或 `<script setup>` 中使用，同样会自动导入；若需在 JS 中显式引用（如 `:icon="Plus"`），则需手动 `import { Plus } from '@element-plus/icons-vue'`。
 9. **自定义图标共享** —— 自定义图标通过 `useCustomIconStore` 统一管理，数据持久化到 `localStorage`（key：`vue_plus_custom_icons`）。`IconSelect` 组件与图标管理页面共享同一状态，增删改后自动同步刷新。
+10. **全局搜索配置** —— `showGlobalSearch` / `globalSearchStyle` 等配置项在 `config/index.ts` 定义，由 `app.ts` store 管理，同步作用于顶部导航栏、系统设置抽屉、系统配置页面和个人设置个性化板块。
 
 ---
 
-> 最后更新：2026-05-23（新增 customIcon store；修复自定义图标悬停编辑图标缺失；修复图标选择器无法实时同步更新）
+> 最后更新：2026-05-23（新增 customIcon store / 全局搜索 / 配置多入口同步；修复自定义图标悬停编辑图标缺失与选择器刷新问题）

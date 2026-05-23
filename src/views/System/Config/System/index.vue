@@ -119,6 +119,21 @@
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row :gutter="20">
+          <el-col :span="8">
+            <el-form-item label="显示全局搜索">
+              <el-switch v-model="app.showGlobalSearch" />
+            </el-form-item>
+          </el-col>
+          <el-col v-if="app.showGlobalSearch" :span="8">
+            <el-form-item label="搜索框样式">
+              <el-select v-model="app.globalSearchStyle" style="width: 100%">
+                <el-option label="图标按钮" value="icon" />
+                <el-option label="输入框" value="input" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
       </el-card>
 
       <!-- Features 配置 -->

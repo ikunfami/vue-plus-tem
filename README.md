@@ -160,6 +160,8 @@ npm run format
 | `app.defaultThemeColor` | 默认主题色 | `#aa3bff` |
 | `app.defaultBackgroundColor` | 亮色模式内容区背景色 | `#F3F6FB` |
 | `app.defaultLocale` | 默认语言 | `zh-CN` |
+| `app.showGlobalSearch` | 是否显示全局搜索 | `true` |
+| `app.globalSearchStyle` | 全局搜索样式（`icon` 图标按钮 / `input` 输入框） | `icon` |
 | `api.main.baseURL` | 主 API 地址 | 读取 `VITE_API_BASE_URL` |
 | `routes.whiteList` | 免登录路由白名单 | `['/','/login','/register','/404']` |
 
