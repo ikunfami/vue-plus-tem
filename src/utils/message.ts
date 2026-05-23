@@ -1,5 +1,5 @@
 import { ElMessage, type MessageHandler } from 'element-plus'
-import { config } from '@/config'
+import { useAppStore } from '@/store'
 
 /**
  * 消息队列，用于管理同时显示的消息数量
@@ -7,9 +7,11 @@ import { config } from '@/config'
 const queue: MessageHandler[] = []
 
 /**
- * 最大同时显示的消息数量（从配置文件读取）
+ * 获取最大同时显示的消息数量（从 App Store 读取）
  */
-const MAX = config.message.maxCount
+function getMaxCount(): number {
+  return useAppStore().message?.maxCount ?? 3
+}
 
 /**
  * 将消息处理器添加到队列中
@@ -18,7 +20,7 @@ const MAX = config.message.maxCount
  */
 function push(handler: MessageHandler) {
   queue.push(handler)
-  if (queue.length > MAX) {
+  if (queue.length > getMaxCount()) {
     const old = queue.shift()
     old?.close()
   }

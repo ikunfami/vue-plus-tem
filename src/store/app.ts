@@ -32,6 +32,12 @@ export const useAppStore = defineStore(
       config.app.defaultLayout
     )
 
+    watch(layoutType, (type) => {
+      if (type !== 'left-top-bottom') {
+        showBreadcrumbSwitch.value = false
+      }
+    })
+
     // 侧边栏折叠状态
     const sidebarCollapsed = ref(false)
 
@@ -41,6 +47,42 @@ export const useAppStore = defineStore(
     watch(locale, (lang) => {
       setLocale(lang)
     })
+
+    // 是否显示语言切换
+    const showLanguageSwitch = ref(config.app.showLanguageSwitch)
+
+    // 是否显示主题模式切换
+    const showThemeModeSwitch = ref(config.app.showThemeModeSwitch)
+
+    // 是否显示全屏切换
+    const showFullscreenSwitch = ref(config.app.showFullscreenSwitch)
+
+    // 是否显示面包屑
+    const showBreadcrumbSwitch = ref(config.app.showBreadcrumbSwitch)
+
+    // 是否显示多标签栏
+    const showTagView = ref(config.app.showTagView)
+
+    // 标签栏风格
+    const tagViewStyle = ref<'default' | 'chrome'>(config.app.defaultTagViewStyle)
+
+    // 是否显示侧边栏折叠按钮
+    const showSidebarCollapseButton = ref(config.app.showSidebarCollapseButton)
+
+    // 系统版本
+    const version = ref(config.app.version)
+
+    // 功能开关
+    const features = ref({ ...config.features })
+
+    // 消息提示配置
+    const message = ref({ ...config.message })
+
+    // 分页配置
+    const pagination = ref({ ...config.pagination })
+
+    // 文件上传配置
+    const upload = ref({ ...config.upload })
 
     // 设置系统名称
     function setSystemName(name: string) {
@@ -72,6 +114,61 @@ export const useAppStore = defineStore(
       locale.value = lang
     }
 
+    // 设置是否显示语言切换
+    function setShowLanguageSwitch(val: boolean) {
+      showLanguageSwitch.value = val
+    }
+
+    // 设置是否显示主题模式切换
+    function setShowThemeModeSwitch(val: boolean) {
+      showThemeModeSwitch.value = val
+    }
+
+    // 设置是否显示全屏切换
+    function setShowFullscreenSwitch(val: boolean) {
+      showFullscreenSwitch.value = val
+    }
+
+    // 设置是否显示面包屑
+    function setShowBreadcrumbSwitch(val: boolean) {
+      showBreadcrumbSwitch.value = val
+    }
+
+    // 设置是否显示多标签栏
+    function setShowTagView(val: boolean) {
+      showTagView.value = val
+    }
+
+    // 设置标签栏风格
+    function setTagViewStyle(val: 'default' | 'chrome') {
+      tagViewStyle.value = val
+    }
+
+    // 设置是否显示侧边栏折叠按钮
+    function setShowSidebarCollapseButton(val: boolean) {
+      showSidebarCollapseButton.value = val
+    }
+
+    // 设置功能开关
+    function setFeatures(val: typeof config.features) {
+      features.value = { ...val }
+    }
+
+    // 设置消息提示配置
+    function setMessage(val: typeof config.message) {
+      message.value = { ...val }
+    }
+
+    // 设置分页配置
+    function setPagination(val: typeof config.pagination) {
+      pagination.value = { ...val }
+    }
+
+    // 设置文件上传配置
+    function setUpload(val: typeof config.upload) {
+      upload.value = { ...val }
+    }
+
     // 重置所有配置到系统默认值
     function resetConfig() {
       systemName.value = config.app.systemName
@@ -80,6 +177,23 @@ export const useAppStore = defineStore(
       layoutType.value = config.app.defaultLayout
       sidebarCollapsed.value = false
       locale.value = config.app.defaultLocale
+      showLanguageSwitch.value = config.app.showLanguageSwitch
+      showThemeModeSwitch.value = config.app.showThemeModeSwitch
+      showFullscreenSwitch.value = config.app.showFullscreenSwitch
+      showBreadcrumbSwitch.value = config.app.showBreadcrumbSwitch
+      showTagView.value = config.app.showTagView
+      tagViewStyle.value = config.app.defaultTagViewStyle
+      showSidebarCollapseButton.value = config.app.showSidebarCollapseButton
+      version.value = config.app.version
+      features.value = { ...config.features }
+      message.value = { ...config.message }
+      pagination.value = { ...config.pagination }
+      upload.value = { ...config.upload }
+
+      // 重置布局时若为非左侧布局，自动关闭面包屑
+      if (layoutType.value !== 'left-top-bottom') {
+        showBreadcrumbSwitch.value = false
+      }
 
       // 立即应用主题和颜色（避免 watch 未触发）
       setTheme(themeMode.value)
@@ -94,11 +208,34 @@ export const useAppStore = defineStore(
       layoutType,
       sidebarCollapsed,
       locale,
+      showLanguageSwitch,
+      showThemeModeSwitch,
+      showFullscreenSwitch,
+      showBreadcrumbSwitch,
+      showTagView,
+      tagViewStyle,
+      showSidebarCollapseButton,
+      version,
+      features,
+      message,
+      pagination,
+      upload,
       setSystemName,
       setThemeMode,
       setThemeColor,
       setLayoutType,
       setLocaleType,
+      setShowLanguageSwitch,
+      setShowThemeModeSwitch,
+      setShowFullscreenSwitch,
+      setShowBreadcrumbSwitch,
+      setShowTagView,
+      setTagViewStyle,
+      setShowSidebarCollapseButton,
+      setFeatures,
+      setMessage,
+      setPagination,
+      setUpload,
       toggleSidebar,
       resetConfig,
     }

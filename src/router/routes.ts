@@ -8,6 +8,15 @@ import Profile from '@/views/Profile/index.vue'
 import ProfileSettings from '@/views/Profile/Settings/index.vue'
 import NotFound from '@/views/404/index.vue'
 
+// 设置组件 name，供 keep-alive 的 include 匹配
+;(Home as any).name = 'Home'
+;(Login as any).name = 'Login'
+;(Register as any).name = 'Register'
+;(Gateway as any).name = 'Gateway'
+;(Profile as any).name = 'Profile'
+;(ProfileSettings as any).name = 'ProfileSettings'
+;(NotFound as any).name = 'NotFoundPage'
+
 /**
  * 本地静态路由配置
  * 这些路由在应用启动时就已经确定，不需要从后端获取
@@ -19,7 +28,8 @@ export const constantRoutes: RouteRecordRaw[] = [
     component: Login,
     meta: {
       title: '登录',
-      hidden: true, // 不在菜单中显示
+      hidden: true,
+      noTag: true,
     },
   },
   {
@@ -29,6 +39,7 @@ export const constantRoutes: RouteRecordRaw[] = [
     meta: {
       title: '注册',
       hidden: true,
+      noTag: true,
     },
   },
   {
@@ -38,6 +49,7 @@ export const constantRoutes: RouteRecordRaw[] = [
     meta: {
       title: '门户',
       hidden: true,
+      noTag: true,
     },
   },
   {
@@ -74,6 +86,7 @@ export const constantRoutes: RouteRecordRaw[] = [
     meta: {
       title: '404',
       hidden: true,
+      noTag: true,
     },
   },
 ]

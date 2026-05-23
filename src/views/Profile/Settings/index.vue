@@ -105,6 +105,74 @@
         <div class="personalization-list">
           <div class="personalization-item">
             <div class="personalization-info">
+              <div class="personalization-title">显示语言切换</div>
+              <div class="personalization-desc">控制是否显示语言切换入口</div>
+            </div>
+            <el-switch v-model="app.showLanguageSwitch" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示主题切换</div>
+              <div class="personalization-desc">控制是否显示主题模式切换入口</div>
+            </div>
+            <el-switch v-model="app.showThemeModeSwitch" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示全屏切换</div>
+              <div class="personalization-desc">控制是否显示全屏切换入口</div>
+            </div>
+            <el-switch v-model="app.showFullscreenSwitch" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示面包屑</div>
+              <div class="personalization-desc">控制是否显示顶部面包屑导航</div>
+            </div>
+            <el-tooltip
+              :disabled="app.layoutType === 'left-top-bottom'"
+              :content="$t('settings.breadcrumbOnlyLeftLayout')"
+              placement="top"
+            >
+              <el-switch
+                v-model="app.showBreadcrumbSwitch"
+                :disabled="app.layoutType !== 'left-top-bottom'"
+              />
+            </el-tooltip>
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示多标签栏</div>
+              <div class="personalization-desc">控制是否显示多标签栏</div>
+            </div>
+            <el-switch v-model="app.showTagView" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示侧边栏折叠按钮</div>
+              <div class="personalization-desc">控制左下角是否显示折叠侧边栏按钮</div>
+            </div>
+            <el-switch v-model="app.showSidebarCollapseButton" />
+          </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">标签栏风格</div>
+              <div class="personalization-desc">切换标签栏展示风格</div>
+            </div>
+            <el-select v-model="app.tagViewStyle" style="width: 160px">
+              <el-option label="默认风格" value="default" />
+              <el-option label="Chrome 风格" value="chrome" />
+            </el-select>
+          </div>
+          <el-divider />
+          <div v-if="app.showThemeModeSwitch" class="personalization-item">
+            <div class="personalization-info">
               <div class="personalization-title">主题模式</div>
               <div class="personalization-desc">切换亮色、暗夜或跟随系统</div>
             </div>
@@ -114,7 +182,7 @@
               <el-radio-button label="auto">跟随系统</el-radio-button>
             </el-radio-group>
           </div>
-          <el-divider />
+          <el-divider v-if="app.showThemeModeSwitch" />
           <div class="personalization-item">
             <div class="personalization-info">
               <div class="personalization-title">主题色</div>
@@ -135,7 +203,7 @@
             </el-select>
           </div>
           <el-divider />
-          <div class="personalization-item">
+          <div v-if="app.showLanguageSwitch" class="personalization-item">
             <div class="personalization-info">
               <div class="personalization-title">语言</div>
               <div class="personalization-desc">切换系统显示语言</div>

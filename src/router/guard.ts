@@ -1,11 +1,13 @@
 import type { Router, RouteLocationNormalized } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { useMenuStore } from '@/store/menu'
+import { useTagViewStore } from '@/store/tagView'
 import { getMenuList } from '@/api/menu'
 import { generateRoutes } from './utils'
 import { notFoundRoute } from './routes'
 import { start, done } from '@/utils/progress'
 import { config } from '@/config'
+import { useAppStore } from '@/store'
 
 /**
  * 标记是否已经添加过动态路由
@@ -35,7 +37,10 @@ function isInWhiteList(path: string): boolean {
  */
 export function setupRouterGuard(router: Router) {
   // 根据配置决定是否启用进度条
-  if (config.features.enableProgressBar) {
+  // 注意：useAppStore 必须在 setupRouterGuard 内部调用，不能在模块级别调用
+  // 否则在 main.ts 中 app.use(pinia) 之前就会被执行
+  const appStore = useAppStore()
+  if (appStore.features.enableProgressBar) {
     router.beforeEach(() => {
       start()
     })
@@ -128,10 +133,14 @@ export function setupRouterGuard(router: Router) {
 
   // 全局后置守卫
   router.afterEach((to) => {
-    // 可以在这里设置页面标题
+    // 设置页面标题
     if (to.meta?.title) {
       document.title = `${to.meta.title} - ${config.app.systemName}`
     }
+    // 添加标签视图
+    const tagViewStore = useTagViewStore()
+    tagViewStore.addView(to)
+    tagViewStore.updateVisitedView(to)
   })
 }
 

@@ -2,6 +2,7 @@
 import { useAppStore } from '@/store'
 import BaseMenu from '@/components/system/BaseMenu/index.vue'
 import TopNavBar from '@/components/system/TopNavBar/index.vue'
+import TagView from '@/components/system/TagView/index.vue'
 
 const app = useAppStore()
 </script>
@@ -20,6 +21,8 @@ const app = useAppStore()
       </div>
       <TopNavBar :show-breadcrumb="false" class="nav-right" />
     </header>
+
+    <TagView />
 
     <main class="content">
       <slot />

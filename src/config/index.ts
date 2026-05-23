@@ -45,6 +45,22 @@ export interface AppConfig {
     defaultThemeColor: string
     /** 默认背景色（仅亮色模式生效） */
     defaultBackgroundColor: string
+    /** 默认语言 */
+    defaultLocale: 'zh-CN' | 'zh-TW' | 'en-US'
+    /** 是否显示语言切换 */
+    showLanguageSwitch: boolean
+    /** 是否显示主题模式切换 */
+    showThemeModeSwitch: boolean
+    /** 是否显示全屏切换 */
+    showFullscreenSwitch: boolean
+    /** 是否显示面包屑 */
+    showBreadcrumbSwitch: boolean
+    /** 是否显示多标签栏 */
+    showTagView: boolean
+    /** 标签栏风格 */
+    defaultTagViewStyle: 'default' | 'chrome'
+    /** 是否显示侧边栏折叠按钮 */
+    showSidebarCollapseButton: boolean
   }
 
   /**
@@ -118,25 +134,21 @@ export interface AppConfig {
 export const config: AppConfig = {
   // API 配置 - 支持多个 API 地址
   api: {
-    // 主 API（默认）
     main: {
       baseURL: import.meta.env.VITE_API_BASE_URL || '',
       timeout: 10000,
       enableLoading: true,
     },
-    // 用户服务 API
     user: {
       baseURL: import.meta.env.VITE_API_USER_URL || '',
       timeout: 10000,
       enableLoading: true,
     },
-    // 订单服务 API
     order: {
       baseURL: import.meta.env.VITE_API_ORDER_URL || '',
       timeout: 15000,
       enableLoading: true,
     },
-    // 文件服务 API
     file: {
       baseURL: import.meta.env.VITE_API_FILE_URL || '',
       timeout: 30000,
@@ -144,7 +156,6 @@ export const config: AppConfig = {
     },
   },
 
-  // 应用基础配置
   app: {
     systemName: import.meta.env.VITE_APP_TITLE || 'VuePlusTem',
     version: '1.0.0',
@@ -153,19 +164,24 @@ export const config: AppConfig = {
     defaultThemeColor: '#aa3bff',
     defaultBackgroundColor: '#F3F6FB',
     defaultLocale: 'zh-CN' as 'zh-CN' | 'zh-TW' | 'en-US',
+    showLanguageSwitch: true,
+    showThemeModeSwitch: true,
+    showFullscreenSwitch: true,
+    showBreadcrumbSwitch: true,
+    showTagView: true,
+    defaultTagViewStyle: 'default' as 'default' | 'chrome',
+    showSidebarCollapseButton: true,
   },
 
-  // 路由配置
   routes: {
     loginPath: '/login',
     registerPath: '/register',
     homePath: '/home',
     notFoundPath: '/404',
-    rootRedirect: '', // 为空时访问 / 显示 Gateway（未登录）或跳转到 homePath（已登录）
-    whiteList: ['/', '/login', '/register', '/404'], // 白名单路由，不需要登录
+    rootRedirect: '',
+    whiteList: ['/', '/login', '/register', '/404'],
   },
 
-  // 功能开关配置
   features: {
     enableProgressBar: true,
     enableRouteGuard: true,
@@ -175,19 +191,16 @@ export const config: AppConfig = {
     debug: import.meta.env.VITE_DEBUG === 'true',
   },
 
-  // 消息提示配置
   message: {
     maxCount: 3,
     duration: 3000,
   },
 
-  // 分页配置
   pagination: {
     pageSize: 10,
     pageSizes: [10, 20, 50, 100],
   },
 
-  // 文件上传配置
   upload: {
     maxSize: 10,
     allowedTypes: ['image/jpeg', 'image/png', 'image/gif', 'application/pdf'],

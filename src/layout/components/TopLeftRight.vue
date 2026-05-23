@@ -5,6 +5,7 @@ import { useMenuStore } from '@/store/menu'
 import { useAppStore } from '@/store/app'
 import type { MenuItem } from '@/api/menu'
 import TopNavBar from '@/components/system/TopNavBar/index.vue'
+import TagView from '@/components/system/TagView/index.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -145,6 +146,8 @@ const handleSecondLevelSelect = (path: string) => {
       <TopNavBar :show-breadcrumb="false" class="top-nav-right" />
     </header>
 
+    <TagView />
+
     <!-- 下面：左侧二级菜单 + 右侧内容 -->
     <div class="body">
       <aside class="sidebar" :class="{ collapsed: app.sidebarCollapsed }">
@@ -159,7 +162,7 @@ const handleSecondLevelSelect = (path: string) => {
             <MenuItem v-for="item in secondLevelMenus" :key="item.path" :item="item" />
           </el-menu>
         </div>
-        <button class="toggle" @click="app.toggleSidebar">
+        <button v-if="app.showSidebarCollapseButton" class="toggle" @click="app.toggleSidebar">
           <span>{{ app.sidebarCollapsed ? '→' : '←' }}</span>
         </button>
       </aside>

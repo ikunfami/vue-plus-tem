@@ -2,6 +2,7 @@
 import { useAppStore } from '@/store'
 import BaseMenu from '@/components/system/BaseMenu/index.vue'
 import TopNavBar from '@/components/system/TopNavBar/index.vue'
+import TagView from '@/components/system/TagView/index.vue'
 
 const app = useAppStore()
 </script>
@@ -16,7 +17,7 @@ const app = useAppStore()
       <div class="menu-container">
         <BaseMenu />
       </div>
-      <button class="toggle" @click="app.toggleSidebar">
+      <button v-if="app.showSidebarCollapseButton" class="toggle" @click="app.toggleSidebar">
         <span>{{ app.sidebarCollapsed ? '→' : '←' }}</span>
       </button>
     </aside>
@@ -25,6 +26,7 @@ const app = useAppStore()
       <header class="topbar">
         <TopNavBar />
       </header>
+      <TagView />
       <main class="content">
         <slot />
       </main>

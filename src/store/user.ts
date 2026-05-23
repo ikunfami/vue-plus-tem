@@ -1,6 +1,7 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { resetDynamicRoutes } from '@/router/guard'
+import { useTagViewStore } from '@/store/tagView'
 import router from '@/router'
 import { config } from '@/config'
 
@@ -41,6 +42,9 @@ export const useUserStore = defineStore(
         roles: [],
         permissions: [],
       }
+      // 清空标签页缓存
+      const tagViewStore = useTagViewStore()
+      tagViewStore.delAllViews()
       // 重置动态路由状态
       resetDynamicRoutes()
       // 跳转到登录页

@@ -463,7 +463,7 @@ const todos = ref([
 .activity-list {
   .activity-item {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
     padding: 12px 0;
     border-bottom: 1px solid var(--border);

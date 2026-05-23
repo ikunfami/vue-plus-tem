@@ -31,7 +31,16 @@ function loadComponent(componentPath?: string) {
   const path = componentPath.replace(/^\//, '')
   const importer = viewModuleMap[path]
   if (importer) {
-    return importer
+    // 从路径提取组件名，如 views/System/User/index -> User
+    const segments = path.split('/').filter(Boolean)
+    const compName = segments[segments.length - 2] || segments[segments.length - 1] || 'Unknown'
+    return () =>
+      importer().then((mod: any) => {
+        if (mod.default && !mod.default.name) {
+          mod.default.name = compName
+        }
+        return mod
+      })
   }
 
   console.warn(`Component not found: ${componentPath}`)
@@ -60,9 +69,16 @@ export function generateRoutes(menuList: MenuItem[]): RouteRecordRaw[] {
       },
     }
 
-    // 如果有组件路径，加载组件
-    if (menu.component) {
+    // 如果有组件路径且没有子路由（叶子节点），加载组件
+    // 有子路由的父级节点不加载组件，让子路由直接在 layout 的 router-view 中渲染，
+    // 以便 keep-alive 能正确缓存真正的页面组件
+    if (menu.component && (!menu.children || menu.children.length === 0)) {
       route.component = loadComponent(menu.component)
+    }
+
+    // 父路由若没有配置 redirect，自动重定向到第一个子路由
+    if (menu.children && menu.children.length > 0 && !route.redirect) {
+      route.redirect = menu.children[0].path
     }
 
     // 递归处理子菜单

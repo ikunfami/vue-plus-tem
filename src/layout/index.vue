@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppStore } from '@/store'
+import { useTagViewStore } from '@/store/tagView'
 import LeftTopBottom from './components/LeftTopBottom.vue'
 import TopBottom from './components/TopBottom.vue'
 import TopLeftRight from './components/TopLeftRight.vue'
 
 const app = useAppStore()
+const tagViewStore = useTagViewStore()
 
 const layoutMap = {
   'left-top-bottom': LeftTopBottom,
@@ -20,7 +22,11 @@ const currentLayout = computed(() => {
 
 <template>
   <component :is="currentLayout">
-    <RouterView />
+    <router-view v-slot="{ Component, route }">
+      <keep-alive :include="tagViewStore.cachedViews">
+        <component :is="Component" :key="route.path" />
+      </keep-alive>
+    </router-view>
   </component>
 </template>
 

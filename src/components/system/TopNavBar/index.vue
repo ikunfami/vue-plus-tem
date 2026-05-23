@@ -1,7 +1,7 @@
 <template>
   <div class="top-nav-bar">
     <!-- 左侧：面包屑 -->
-    <div v-if="showBreadcrumb" class="nav-left">
+    <div v-if="app.showBreadcrumbSwitch && app.layoutType === 'left-top-bottom'" class="nav-left">
       <el-breadcrumb separator="/">
         <el-breadcrumb-item v-for="item in breadcrumbs" :key="item.path" :to="item.to">
           {{ item.title }}
@@ -20,6 +20,7 @@
 
       <!-- 全屏切换 -->
       <el-tooltip
+        v-if="app.showFullscreenSwitch"
         :content="isFullscreen ? $t('navbar.exitFullscreen') : $t('navbar.fullscreen')"
         placement="bottom"
       >
@@ -53,7 +54,7 @@
       </el-dropdown>
 
       <!-- 语言切换 -->
-      <el-tooltip :content="$t('settings.language')" placement="bottom">
+      <el-tooltip v-if="app.showLanguageSwitch" :content="$t('settings.language')" placement="bottom">
         <el-dropdown trigger="click" @command="handleChangeLocale">
           <el-button text>
             <el-icon><Switch /></el-icon>
@@ -76,6 +77,7 @@
 
       <!-- 主题模式切换 -->
       <el-tooltip
+        v-if="app.showThemeModeSwitch"
         :content="app.themeMode === 'dark' ? $t('navbar.lightMode') : $t('navbar.darkMode')"
         placement="bottom"
       >
@@ -120,7 +122,7 @@
     <!-- 系统设置侧边栏 -->
     <el-drawer v-model="settingsVisible" :title="$t('settings.title')" size="300px">
       <el-form label-position="top">
-        <el-form-item :label="$t('settings.language')">
+        <el-form-item v-if="app.showLanguageSwitch" :label="$t('settings.language')">
           <el-select v-model="app.locale" style="width: 100%" @change="app.setLocaleType">
             <el-option label="简体中文" value="zh-CN" />
             <el-option label="繁體中文" value="zh-TW" />
@@ -136,7 +138,7 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item :label="$t('settings.themeMode')">
+        <el-form-item v-if="app.showThemeModeSwitch" :label="$t('settings.themeMode')">
           <el-radio-group v-model="app.themeMode">
             <el-radio-button label="light">{{ $t('settings.light') }}</el-radio-button>
             <el-radio-button label="dark">{{ $t('settings.dark') }}</el-radio-button>
@@ -146,6 +148,46 @@
 
         <el-form-item :label="$t('settings.themeColor')">
           <el-color-picker v-model="app.themeColor" />
+        </el-form-item>
+
+        <el-form-item :label="$t('settings.showLanguageSwitch')">
+          <el-switch v-model="app.showLanguageSwitch" />
+        </el-form-item>
+
+        <el-form-item :label="$t('settings.showThemeModeSwitch')">
+          <el-switch v-model="app.showThemeModeSwitch" />
+        </el-form-item>
+
+        <el-form-item :label="$t('settings.showFullscreenSwitch')">
+          <el-switch v-model="app.showFullscreenSwitch" />
+        </el-form-item>
+
+        <el-form-item :label="$t('settings.showBreadcrumbSwitch')">
+          <el-tooltip
+            :disabled="app.layoutType === 'left-top-bottom'"
+            :content="$t('settings.breadcrumbOnlyLeftLayout')"
+            placement="top"
+          >
+            <el-switch
+              v-model="app.showBreadcrumbSwitch"
+              :disabled="app.layoutType !== 'left-top-bottom'"
+            />
+          </el-tooltip>
+        </el-form-item>
+
+        <el-form-item :label="$t('settings.showTagView')">
+          <el-switch v-model="app.showTagView" />
+        </el-form-item>
+
+        <el-form-item :label="$t('settings.showSidebarCollapseButton')">
+          <el-switch v-model="app.showSidebarCollapseButton" />
+        </el-form-item>
+
+        <el-form-item :label="$t('settings.tagViewStyle')">
+          <el-select v-model="app.tagViewStyle" style="width: 100%">
+            <el-option :label="$t('settings.tagViewStyleDefault')" value="default" />
+            <el-option :label="$t('settings.tagViewStyleChrome')" value="chrome" />
+          </el-select>
         </el-form-item>
 
         <el-divider />
@@ -180,14 +222,6 @@ import {
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
 import { ElMessageBox, ElMessage } from 'element-plus'
-
-interface Props {
-  showBreadcrumb?: boolean
-}
-
-withDefaults(defineProps<Props>(), {
-  showBreadcrumb: true,
-})
 
 const { t } = useI18n()
 
@@ -336,6 +370,7 @@ const handleChangeLocale = (lang: string) => {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  margin-left: auto;
 
   .el-button {
     padding: 8px;
