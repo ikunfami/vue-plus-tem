@@ -102,6 +102,8 @@ export default {
     tagViewStyle: '标签栏风格',
     tagViewStyleDefault: '默认风格',
     tagViewStyleChrome: 'Chrome 风格',
+    backgroundColor: '背景色',
+    backgroundColorDesc: '亮色模式下内容区背景颜色',
   },
   login: {
     login: '登录',

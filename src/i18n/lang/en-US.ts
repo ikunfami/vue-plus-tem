@@ -103,6 +103,8 @@ export default {
     tagViewStyle: 'Tab Style',
     tagViewStyleDefault: 'Default',
     tagViewStyleChrome: 'Chrome Style',
+    backgroundColor: 'Background Color',
+    backgroundColorDesc: 'Content area background in light mode',
   },
   login: {
     login: 'Login',

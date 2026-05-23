@@ -302,13 +302,19 @@ export function getPermissionTree(): Promise<PermissionItem[]> {
 /**
  * 获取权限列表（平铺）
  */
-export function getPermissionList(params?: { keyword?: string; type?: string; status?: string }): Promise<{ list: PermissionItem[]; total: number }> {
+export function getPermissionList(params?: {
+  keyword?: string
+  type?: string
+  status?: string
+}): Promise<{ list: PermissionItem[]; total: number }> {
   return new Promise((resolve) => {
     setTimeout(() => {
       let list = flatten(mockPermissionList)
       if (params?.keyword) {
         const k = params.keyword.toLowerCase()
-        list = list.filter((p) => p.name.toLowerCase().includes(k) || p.code.toLowerCase().includes(k))
+        list = list.filter(
+          (p) => p.name.toLowerCase().includes(k) || p.code.toLowerCase().includes(k)
+        )
       }
       if (params?.type) {
         list = list.filter((p) => p.type === params.type)
@@ -327,7 +333,9 @@ export function getPermissionList(params?: { keyword?: string; type?: string; st
 export function getPermissionParentOptions(): Promise<{ id: number; name: string }[]> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const list = flatten(mockPermissionList).filter((p) => p.type === 'catalog' || p.type === 'menu')
+      const list = flatten(mockPermissionList).filter(
+        (p) => p.type === 'catalog' || p.type === 'menu'
+      )
       resolve(list.map((p) => ({ id: p.id, name: p.name })))
     }, 200)
   })
@@ -336,10 +344,16 @@ export function getPermissionParentOptions(): Promise<{ id: number; name: string
 /**
  * 新增权限
  */
-export function createPermission(data: Omit<PermissionItem, 'id' | 'createTime'>): Promise<PermissionItem> {
+export function createPermission(
+  data: Omit<PermissionItem, 'id' | 'createTime'>
+): Promise<PermissionItem> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const item: PermissionItem = { ...data, id: mockPermissionId++, createTime: new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-') }
+      const item: PermissionItem = {
+        ...data,
+        id: mockPermissionId++,
+        createTime: new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-'),
+      }
       mockPermissionList.push(item)
       if (item.parentId) {
         const parent = mockPermissionList.find((p) => p.id === item.parentId)
@@ -356,7 +370,10 @@ export function createPermission(data: Omit<PermissionItem, 'id' | 'createTime'>
 /**
  * 更新权限
  */
-export function updatePermission(id: number, data: Partial<Omit<PermissionItem, 'id' | 'createTime'>>): Promise<PermissionItem> {
+export function updatePermission(
+  id: number,
+  data: Partial<Omit<PermissionItem, 'id' | 'createTime'>>
+): Promise<PermissionItem> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const flatList = flatten(mockPermissionList)

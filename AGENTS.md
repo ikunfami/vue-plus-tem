@@ -168,7 +168,7 @@ vuePlusTemplate/
 - **三种布局**：`left-top-bottom`（默认）/ `top-bottom` / `top-left-right`，在 `app.layoutType` 中切换。
 - **三种主题模式**：`light` / `dark` / `auto`，切换时有圆形扩散过渡动画（View Transition API）。
 - **动态主题色**：通过 `applyPrimaryColor()` 修改 `--el-color-primary*` 和 `--accent` 系列变量。
-- **动态背景色**：亮色模式内容区背景由 `config.app.defaultBackgroundColor` 控制（默认 `#F3F6FB`），面板（侧边栏/顶部）使用 `--panel-bg`（亮色 `#fff`）。
+- **动态背景色**：亮色模式内容区背景由 `appStore.defaultBackgroundColor` 控制（默认 `#F3F6FB`），通过 `applyBackgroundColor()` 应用到 `--bg` 变量；暗色模式下自动移除 `--bg` 内联样式，让 `:root.dark` 的暗色变量生效。面板（侧边栏/顶部）始终使用 `--panel-bg`（亮色 `#fff`）。
 
 ### 4.3 TypeScript（`tsconfig.app.json`）
 - 继承 `@vue/tsconfig/tsconfig.dom.json`。
@@ -218,11 +218,11 @@ npm run format
 3. **SCSS 变量** —— 在 `<style lang="scss">` 中可直接使用 `variables.scss` 中定义的变量，无需再 `@use '@/styles/variables.scss' as *;`（Vite 已自动注入）。
 4. **请求封装** —— 新增接口调用时，优先使用 `src/utils/request.ts` 的 `get/post/put/del`，不要直接 `import axios from 'axios'`。
 5. **布局切换** —— `src/layout/` 下有三种布局模板，通过 `app.layoutType` 在 `src/layout/index.vue` 中动态切换；系统设置抽屉中可直接切换体验。
-6. **背景色与面板色分离** —— 内容区用 `--bg`，侧边栏/顶部用 `--panel-bg`。修改 `config.app.defaultBackgroundColor` 只会影响内容区，面板保持白色（亮色模式）。
-6. **路由历史模式** —— 使用 `createWebHistory`，部署到非根路径时需要配置 `BASE_URL`。
-7. **Element Plus 组件使用** —— Element Plus 组件（如 `<el-button>`、`<el-card>` 等）和反馈类 API（如 `ElMessage.success()`、`ElMessageBox.confirm()`）均已通过 `unplugin-vue-components` / `unplugin-auto-import` 自动按需导入，**无需手动 `import` 组件或样式**。图标（如 `Plus`、`Search`）如直接在模板或 `<script setup>` 中使用，同样会自动导入；若需在 JS 中显式引用（如 `:icon="Plus"`），则需手动 `import { Plus } from '@element-plus/icons-vue'`。
+6. **背景色与面板色分离** —— 内容区用 `--bg`，侧边栏/顶部用 `--panel-bg`。修改 `appStore.defaultBackgroundColor` 只会影响内容区，面板保持白色（亮色模式）。暗色模式下背景色由 CSS 变量 `:root.dark` 统一接管。
+7. **路由历史模式** —— 使用 `createWebHistory`，部署到非根路径时需要配置 `BASE_URL`。
+8. **Element Plus 组件使用** —— Element Plus 组件（如 `<el-button>`、`<el-card>` 等）和反馈类 API（如 `ElMessage.success()`、`ElMessageBox.confirm()`）均已通过 `unplugin-vue-components` / `unplugin-auto-import` 自动按需导入，**无需手动 `import` 组件或样式**。图标（如 `Plus`、`Search`）如直接在模板或 `<script setup>` 中使用，同样会自动导入；若需在 JS 中显式引用（如 `:icon="Plus"`），则需手动 `import { Plus } from '@element-plus/icons-vue'`。
 8. **修改自动生成文件** —— `auto-imports.d.ts`、`components.d.ts`、`.eslintrc-auto-import.json` 由插件自动生成，通常不应手动编辑；如误删，运行 `npm run dev` 即可重新生成。
 
 ---
 
-> 最后更新：2026-05-22（新增主题系统/背景色配置/多布局/动态路由）
+> 最后更新：2026-05-23（修复 store 配置体系：补全 defaultBackgroundColor / 完善 resetConfig / 统一三端设置入口交互）

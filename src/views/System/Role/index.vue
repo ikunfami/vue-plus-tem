@@ -4,10 +4,20 @@
     <el-card shadow="never" class="search-card">
       <el-form :model="searchForm" inline>
         <el-form-item label="关键字">
-          <el-input v-model="searchForm.keyword" placeholder="角色名称/标识" clearable style="width: 220px" />
+          <el-input
+            v-model="searchForm.keyword"
+            placeholder="角色名称/标识"
+            clearable
+            style="width: 220px"
+          />
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="全部状态" clearable style="width: 140px">
+          <el-select
+            v-model="searchForm.status"
+            placeholder="全部状态"
+            clearable
+            style="width: 140px"
+          >
             <el-option label="启用" value="active" />
             <el-option label="禁用" value="inactive" />
           </el-select>
@@ -69,7 +79,12 @@
     </el-card>
 
     <!-- 新增/编辑弹窗 -->
-    <el-dialog v-model="dialogVisible" :title="isEdit ? '编辑角色' : '新增角色'" width="560px" :close-on-click-modal="false">
+    <el-dialog
+      v-model="dialogVisible"
+      :title="isEdit ? '编辑角色' : '新增角色'"
+      width="560px"
+      :close-on-click-modal="false"
+    >
       <el-form ref="formRef" :model="form" :rules="rules" label-width="90px">
         <el-form-item label="角色名称" prop="name">
           <el-input v-model="form.name" placeholder="请输入角色名称" />
@@ -78,7 +93,12 @@
           <el-input v-model="form.code" placeholder="请输入角色标识，如 admin" :disabled="isEdit" />
         </el-form-item>
         <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入角色描述" />
+          <el-input
+            v-model="form.description"
+            type="textarea"
+            :rows="3"
+            placeholder="请输入角色描述"
+          />
         </el-form-item>
         <el-form-item label="权限" prop="permissions">
           <el-checkbox-group v-model="form.permissions">
@@ -105,7 +125,14 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, computed } from 'vue'
 import { Search, RefreshRight, Plus, Edit, Delete } from '@element-plus/icons-vue'
-import { getRoleList, createRole, updateRole, deleteRole, permissionOptions, type RoleItem } from '@/api/role'
+import {
+  getRoleList,
+  createRole,
+  updateRole,
+  deleteRole,
+  permissionOptions,
+  type RoleItem,
+} from '@/api/role'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 // 搜索表单
@@ -192,7 +219,9 @@ const rules = {
   name: [{ required: true, message: '请输入角色名称', trigger: 'blur' }],
   code: [{ required: true, message: '请输入角色标识', trigger: 'blur' }],
   description: [{ required: true, message: '请输入角色描述', trigger: 'blur' }],
-  permissions: [{ required: true, message: '请选择权限', trigger: 'change', type: 'array', min: 1 }],
+  permissions: [
+    { required: true, message: '请选择权限', trigger: 'change', type: 'array', min: 1 },
+  ],
 }
 
 const resetForm = () => {
@@ -246,13 +275,15 @@ const handleDelete = (row: RoleItem) => {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'warning',
-  }).then(async () => {
-    await deleteRole(row.id)
-    ElMessage.success('删除成功')
-    loadList()
-  }).catch(() => {
-    // 取消
   })
+    .then(async () => {
+      await deleteRole(row.id)
+      ElMessage.success('删除成功')
+      loadList()
+    })
+    .catch(() => {
+      // 取消
+    })
 }
 </script>
 

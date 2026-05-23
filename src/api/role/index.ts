@@ -59,13 +59,18 @@ export const permissionOptions = [
 /**
  * 获取角色列表
  */
-export function getRoleList(params?: { keyword?: string; status?: string }): Promise<{ list: RoleItem[]; total: number }> {
+export function getRoleList(params?: {
+  keyword?: string
+  status?: string
+}): Promise<{ list: RoleItem[]; total: number }> {
   return new Promise((resolve) => {
     setTimeout(() => {
       let list = [...mockRoleList]
       if (params?.keyword) {
         const k = params.keyword.toLowerCase()
-        list = list.filter((r) => r.name.toLowerCase().includes(k) || r.code.toLowerCase().includes(k))
+        list = list.filter(
+          (r) => r.name.toLowerCase().includes(k) || r.code.toLowerCase().includes(k)
+        )
       }
       if (params?.status) {
         list = list.filter((r) => r.status === params.status)
@@ -81,7 +86,11 @@ export function getRoleList(params?: { keyword?: string; status?: string }): Pro
 export function createRole(data: Omit<RoleItem, 'id' | 'createTime'>): Promise<RoleItem> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const role: RoleItem = { ...data, id: mockRoleId++, createTime: new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-') }
+      const role: RoleItem = {
+        ...data,
+        id: mockRoleId++,
+        createTime: new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-'),
+      }
       mockRoleList.unshift(role)
       resolve(role)
     }, 300)
@@ -91,7 +100,10 @@ export function createRole(data: Omit<RoleItem, 'id' | 'createTime'>): Promise<R
 /**
  * 更新角色
  */
-export function updateRole(id: number, data: Partial<Omit<RoleItem, 'id' | 'createTime'>>): Promise<RoleItem> {
+export function updateRole(
+  id: number,
+  data: Partial<Omit<RoleItem, 'id' | 'createTime'>>
+): Promise<RoleItem> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const idx = mockRoleList.findIndex((r) => r.id === id)

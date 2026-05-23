@@ -4,10 +4,20 @@
     <el-card shadow="never" class="search-card">
       <el-form :model="searchForm" inline>
         <el-form-item label="关键字">
-          <el-input v-model="searchForm.keyword" placeholder="权限名称/标识" clearable style="width: 220px" />
+          <el-input
+            v-model="searchForm.keyword"
+            placeholder="权限名称/标识"
+            clearable
+            style="width: 220px"
+          />
         </el-form-item>
         <el-form-item label="类型">
-          <el-select v-model="searchForm.type" placeholder="全部类型" clearable style="width: 140px">
+          <el-select
+            v-model="searchForm.type"
+            placeholder="全部类型"
+            clearable
+            style="width: 140px"
+          >
             <el-option label="目录" value="catalog" />
             <el-option label="菜单" value="menu" />
             <el-option label="按钮" value="button" />
@@ -15,7 +25,12 @@
           </el-select>
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="全部状态" clearable style="width: 140px">
+          <el-select
+            v-model="searchForm.status"
+            placeholder="全部状态"
+            clearable
+            style="width: 140px"
+          >
             <el-option label="启用" value="active" />
             <el-option label="禁用" value="inactive" />
           </el-select>
@@ -45,7 +60,9 @@
       >
         <el-table-column prop="name" label="权限名称" min-width="180">
           <template #default="{ row }">
-            <el-icon v-if="row.type === 'catalog'" class="type-icon catalog"><FolderOpened /></el-icon>
+            <el-icon v-if="row.type === 'catalog'" class="type-icon catalog"
+              ><FolderOpened
+            /></el-icon>
             <el-icon v-else-if="row.type === 'menu'" class="type-icon menu"><Menu /></el-icon>
             <el-icon v-else-if="row.type === 'button'" class="type-icon button"><Mouse /></el-icon>
             <el-icon v-else class="type-icon api"><Link /></el-icon>
@@ -78,7 +95,12 @@
     </el-card>
 
     <!-- 新增/编辑弹窗 -->
-    <el-dialog v-model="dialogVisible" :title="isEdit ? '编辑权限' : '新增权限'" width="520px" :close-on-click-modal="false">
+    <el-dialog
+      v-model="dialogVisible"
+      :title="isEdit ? '编辑权限' : '新增权限'"
+      width="520px"
+      :close-on-click-modal="false"
+    >
       <el-form ref="formRef" :model="form" :rules="rules" label-width="90px">
         <el-form-item label="上级权限">
           <el-tree-select
@@ -109,7 +131,12 @@
           <el-input-number v-model="form.sort" :min="0" :max="999" style="width: 150px" />
         </el-form-item>
         <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入权限描述" />
+          <el-input
+            v-model="form.description"
+            type="textarea"
+            :rows="3"
+            placeholder="请输入权限描述"
+          />
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-radio-group v-model="form.status">
@@ -128,7 +155,18 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
-import { Search, RefreshRight, Plus, Edit, Delete, Refresh, FolderOpened, Menu, Mouse, Link } from '@element-plus/icons-vue'
+import {
+  Search,
+  RefreshRight,
+  Plus,
+  Edit,
+  Delete,
+  Refresh,
+  FolderOpened,
+  Menu,
+  Mouse,
+  Link,
+} from '@element-plus/icons-vue'
 import {
   getPermissionTree,
   getPermissionList,
@@ -299,14 +337,16 @@ const handleDelete = (row: PermissionItem) => {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'warning',
-  }).then(async () => {
-    await deletePermission(row.id)
-    ElMessage.success('删除成功')
-    loadList()
-    loadParentOptions()
-  }).catch(() => {
-    // 取消
   })
+    .then(async () => {
+      await deletePermission(row.id)
+      ElMessage.success('删除成功')
+      loadList()
+      loadParentOptions()
+    })
+    .catch(() => {
+      // 取消
+    })
 }
 </script>
 

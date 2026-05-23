@@ -103,30 +103,63 @@
       <div v-show="activeMenu === 'personalization'" class="settings-panel">
         <h3 class="panel-title">个性化</h3>
         <div class="personalization-list">
+          <!-- 主题与色彩 -->
+          <div class="personalization-group-title">主题与色彩</div>
           <div class="personalization-item">
             <div class="personalization-info">
-              <div class="personalization-title">显示语言切换</div>
-              <div class="personalization-desc">控制是否显示语言切换入口</div>
+              <div class="personalization-title">主题模式</div>
+              <div class="personalization-desc">切换亮色、暗夜或跟随系统</div>
             </div>
-            <el-switch v-model="app.showLanguageSwitch" />
+            <el-radio-group v-model="app.themeMode" size="small" @change="app.setThemeMode">
+              <el-radio-button label="light">亮色</el-radio-button>
+              <el-radio-button label="dark">暗夜</el-radio-button>
+              <el-radio-button label="auto">跟随系统</el-radio-button>
+            </el-radio-group>
           </div>
           <el-divider />
           <div class="personalization-item">
             <div class="personalization-info">
-              <div class="personalization-title">显示主题切换</div>
-              <div class="personalization-desc">控制是否显示主题模式切换入口</div>
+              <div class="personalization-title">主题色</div>
+              <div class="personalization-desc">自定义系统主题颜色</div>
             </div>
-            <el-switch v-model="app.showThemeModeSwitch" />
+            <el-color-picker v-model="app.themeColor" />
           </div>
           <el-divider />
           <div class="personalization-item">
             <div class="personalization-info">
-              <div class="personalization-title">显示全屏切换</div>
-              <div class="personalization-desc">控制是否显示全屏切换入口</div>
+              <div class="personalization-title">背景色</div>
+              <div class="personalization-desc">亮色模式下内容区背景颜色</div>
             </div>
-            <el-switch v-model="app.showFullscreenSwitch" />
+            <el-color-picker v-model="app.defaultBackgroundColor" />
+          </div>
+
+          <!-- 布局 -->
+          <div class="personalization-group-title" style="margin-top: 24px">布局</div>
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">布局类型</div>
+              <div class="personalization-desc">切换系统整体布局风格</div>
+            </div>
+            <el-select v-model="app.layoutType" style="width: 160px" @change="app.setLayoutType">
+              <el-option label="左侧菜单布局" value="left-top-bottom" />
+              <el-option label="顶部菜单布局" value="top-bottom" />
+              <el-option label="混合菜单布局" value="top-left-right" />
+            </el-select>
           </div>
           <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">标签栏风格</div>
+              <div class="personalization-desc">切换标签栏展示风格</div>
+            </div>
+            <el-select v-model="app.tagViewStyle" style="width: 160px">
+              <el-option label="默认风格" value="default" />
+              <el-option label="Chrome 风格" value="chrome" />
+            </el-select>
+          </div>
+
+          <!-- 界面元素 -->
+          <div class="personalization-group-title" style="margin-top: 24px">界面元素</div>
           <div class="personalization-item">
             <div class="personalization-info">
               <div class="personalization-title">显示面包屑</div>
@@ -159,53 +192,12 @@
             </div>
             <el-switch v-model="app.showSidebarCollapseButton" />
           </div>
-          <el-divider />
+
+          <!-- 语言 -->
+          <div class="personalization-group-title" style="margin-top: 24px">语言</div>
           <div class="personalization-item">
             <div class="personalization-info">
-              <div class="personalization-title">标签栏风格</div>
-              <div class="personalization-desc">切换标签栏展示风格</div>
-            </div>
-            <el-select v-model="app.tagViewStyle" style="width: 160px">
-              <el-option label="默认风格" value="default" />
-              <el-option label="Chrome 风格" value="chrome" />
-            </el-select>
-          </div>
-          <el-divider />
-          <div v-if="app.showThemeModeSwitch" class="personalization-item">
-            <div class="personalization-info">
-              <div class="personalization-title">主题模式</div>
-              <div class="personalization-desc">切换亮色、暗夜或跟随系统</div>
-            </div>
-            <el-radio-group v-model="app.themeMode" @change="app.setThemeMode">
-              <el-radio-button label="light">亮色</el-radio-button>
-              <el-radio-button label="dark">暗夜</el-radio-button>
-              <el-radio-button label="auto">跟随系统</el-radio-button>
-            </el-radio-group>
-          </div>
-          <el-divider v-if="app.showThemeModeSwitch" />
-          <div class="personalization-item">
-            <div class="personalization-info">
-              <div class="personalization-title">主题色</div>
-              <div class="personalization-desc">自定义系统主题颜色</div>
-            </div>
-            <el-color-picker v-model="app.themeColor" />
-          </div>
-          <el-divider />
-          <div class="personalization-item">
-            <div class="personalization-info">
-              <div class="personalization-title">布局类型</div>
-              <div class="personalization-desc">切换系统整体布局风格</div>
-            </div>
-            <el-select v-model="app.layoutType" style="width: 160px" @change="app.setLayoutType">
-              <el-option label="左侧菜单布局" value="left-top-bottom" />
-              <el-option label="顶部菜单布局" value="top-bottom" />
-              <el-option label="混合菜单布局" value="top-left-right" />
-            </el-select>
-          </div>
-          <el-divider />
-          <div v-if="app.showLanguageSwitch" class="personalization-item">
-            <div class="personalization-info">
-              <div class="personalization-title">语言</div>
+              <div class="personalization-title">显示语言</div>
               <div class="personalization-desc">切换系统显示语言</div>
             </div>
             <el-select v-model="app.locale" style="width: 160px" @change="app.setLocaleType">
@@ -214,6 +206,11 @@
               <el-option label="English" value="en-US" />
             </el-select>
           </div>
+
+          <el-divider style="margin-top: 24px" />
+          <el-button type="danger" plain style="width: 100%" @click="handleResetPersonalization">
+            恢复默认
+          </el-button>
         </div>
       </div>
 
@@ -351,7 +348,7 @@
 import { ref, reactive } from 'vue'
 import { Upload, Iphone, Message, ChatDotRound, Platform } from '@element-plus/icons-vue'
 import { useAppStore } from '@/store'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const app = useAppStore()
 
@@ -412,6 +409,25 @@ const notificationForm = reactive({
   todo: true,
   email: false,
 })
+
+// 恢复个性化默认配置
+const handleResetPersonalization = async () => {
+  try {
+    await ElMessageBox.confirm(
+      '确定要还原到系统初始化配置吗？当前的主题、布局等设置将被重置。',
+      '重置确认',
+      {
+        confirmButtonText: '确定重置',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+    )
+    app.resetConfig()
+    ElMessage.success('已还原到系统初始化配置')
+  } catch {
+    // 用户取消
+  }
+}
 </script>
 
 <style scoped lang="scss">
@@ -555,11 +571,20 @@ const notificationForm = reactive({
   max-width: 600px;
 }
 
+.personalization-group-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
 .personalization-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 0;
+  padding: 10px 0;
 
   .personalization-title {
     font-size: 15px;

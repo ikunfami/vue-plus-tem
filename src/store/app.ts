@@ -1,6 +1,6 @@
 import { ref, watch } from 'vue'
 import { defineStore } from 'pinia'
-import { getTheme, setTheme, type ThemeMode } from '@/utils/theme'
+import { getTheme, setTheme, applyBackgroundColor, type ThemeMode } from '@/utils/theme'
 import { applyPrimaryColor } from '@/utils/color'
 import { config } from '@/config'
 import { setLocale, type LocaleType } from '@/i18n'
@@ -26,6 +26,13 @@ export const useAppStore = defineStore(
     })
     // 初始化时立即应用
     applyPrimaryColor(themeColor.value)
+
+    // 自定义背景色（仅亮色模式生效）
+    const defaultBackgroundColor = ref(config.app.defaultBackgroundColor)
+
+    watch(defaultBackgroundColor, (color) => {
+      applyBackgroundColor(color)
+    })
 
     // 布局类型（从配置文件读取默认值）
     const layoutType = ref<'left-top-bottom' | 'top-bottom' | 'top-left-right'>(
@@ -97,6 +104,11 @@ export const useAppStore = defineStore(
     // 设置主题色
     function setThemeColor(color: string) {
       themeColor.value = color
+    }
+
+    // 设置背景色
+    function setDefaultBackgroundColor(color: string) {
+      defaultBackgroundColor.value = color
     }
 
     // 设置布局类型
@@ -174,6 +186,7 @@ export const useAppStore = defineStore(
       systemName.value = config.app.systemName
       themeMode.value = config.app.defaultTheme
       themeColor.value = config.app.defaultThemeColor
+      defaultBackgroundColor.value = config.app.defaultBackgroundColor
       layoutType.value = config.app.defaultLayout
       sidebarCollapsed.value = false
       locale.value = config.app.defaultLocale
@@ -198,6 +211,7 @@ export const useAppStore = defineStore(
       // 立即应用主题和颜色（避免 watch 未触发）
       setTheme(themeMode.value)
       applyPrimaryColor(themeColor.value)
+      applyBackgroundColor(defaultBackgroundColor.value)
       setLocale(locale.value)
     }
 
@@ -205,6 +219,7 @@ export const useAppStore = defineStore(
       systemName,
       themeMode,
       themeColor,
+      defaultBackgroundColor,
       layoutType,
       sidebarCollapsed,
       locale,
@@ -223,6 +238,7 @@ export const useAppStore = defineStore(
       setSystemName,
       setThemeMode,
       setThemeColor,
+      setDefaultBackgroundColor,
       setLayoutType,
       setLocaleType,
       setShowLanguageSwitch,

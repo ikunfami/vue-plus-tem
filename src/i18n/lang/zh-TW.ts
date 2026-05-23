@@ -102,6 +102,8 @@ export default {
     tagViewStyle: '標籤欄風格',
     tagViewStyleDefault: '預設風格',
     tagViewStyleChrome: 'Chrome 風格',
+    backgroundColor: '背景色',
+    backgroundColorDesc: '亮色模式下內容區背景顏色',
   },
   login: {
     login: '登入',

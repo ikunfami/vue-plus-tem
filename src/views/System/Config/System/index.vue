@@ -96,7 +96,16 @@
         <el-row :gutter="20">
           <el-col :span="8">
             <el-form-item label="显示面包屑">
-              <el-switch v-model="app.showBreadcrumbSwitch" />
+              <el-tooltip
+                :disabled="app.layoutType === 'left-top-bottom'"
+                content="仅在左侧菜单布局下可用"
+                placement="top"
+              >
+                <el-switch
+                  v-model="app.showBreadcrumbSwitch"
+                  :disabled="app.layoutType !== 'left-top-bottom'"
+                />
+              </el-tooltip>
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -269,11 +278,11 @@
 <script setup lang="ts">
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAppStore } from '@/store'
-import { config } from '@/config'
 
 const app = useAppStore()
 
 function handleSave() {
+  // TODO: 实际项目中可在此调用 API 将配置同步到后端
   ElMessage.success('配置已保存')
 }
 
@@ -281,10 +290,6 @@ async function handleReset() {
   try {
     await ElMessageBox.confirm('确定恢复默认配置吗？', '提示', { type: 'warning' })
     app.resetConfig()
-    app.features = { ...config.features }
-    app.message = { ...config.message }
-    app.pagination = { ...config.pagination }
-    app.upload = { ...config.upload }
     ElMessage.success('默认配置已恢复')
   } catch {
     // 取消
