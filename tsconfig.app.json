@@ -5,8 +5,6 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "types": ["vite/client"],
-
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
