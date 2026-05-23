@@ -74,11 +74,12 @@
 </template>
 
 <script setup lang="ts">
+import { msgError, msgSuccess } from '@/utils/message'
 import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { config } from '@/config'
-import { ElMessage } from 'element-plus'
+
 import type { FormInstance, FormRules } from 'element-plus'
 
 const router = useRouter()
@@ -172,14 +173,14 @@ const handleLogin = async () => {
       permissions: roles.includes('admin') ? ['*'] : [],
     })
 
-    ElMessage.success('登录成功')
+    msgSuccess('登录成功')
 
     // 跳转到目标页面或首页
     const redirect = (route.query.redirect as string) || config.routes.homePath
     await router.push(redirect)
   } catch (error: any) {
     console.error('Login error:', error)
-    ElMessage.error(error.message || '登录失败，请重试')
+    msgError(error.message || '登录失败，请重试')
   } finally {
     loading.value = false
   }

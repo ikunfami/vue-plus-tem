@@ -231,6 +231,7 @@
 </template>
 
 <script setup lang="ts">
+import { msgSuccess } from '@/utils/message'
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -251,7 +252,7 @@ import {
   Switch,
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
-import { ElMessageBox, ElMessage } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
 
 const { t } = useI18n()
 
@@ -276,7 +277,7 @@ const handleReset = async () => {
       type: 'warning',
     })
     app.resetConfig()
-    ElMessage.success(t('navbar.resetSuccess'))
+    msgSuccess(t('navbar.resetSuccess'))
   } catch {
     // 用户取消，不做处理
   }
@@ -358,7 +359,7 @@ const handleLogout = async () => {
     userStore.logout()
 
     // 3. 显示成功提示
-    ElMessage.success(t('navbar.logoutSuccess'))
+    msgSuccess(t('navbar.logoutSuccess'))
 
     // 4. 跳转到登录页（logout 方法内部已处理）
   } catch (error) {

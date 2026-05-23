@@ -135,10 +135,11 @@
 </template>
 
 <script setup lang="ts">
+import { msgSuccess } from '@/utils/message'
 import { ref, reactive, onMounted } from 'vue'
 import { Search, RefreshRight, Plus, Edit, Delete } from '@element-plus/icons-vue'
 import { getUserList, createUser, updateUser, deleteUser, type SystemUser } from '@/api/user'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
 
 // 搜索表单
 const searchForm = reactive({
@@ -271,10 +272,10 @@ const handleSubmit = async () => {
   try {
     if (isEdit.value && currentId.value !== null) {
       await updateUser(currentId.value, { ...form })
-      ElMessage.success('用户更新成功')
+      msgSuccess('用户更新成功')
     } else {
       await createUser({ ...form })
-      ElMessage.success('用户创建成功')
+      msgSuccess('用户创建成功')
     }
     dialogVisible.value = false
     loadList()
@@ -291,7 +292,7 @@ const handleDelete = (row: SystemUser) => {
   })
     .then(async () => {
       await deleteUser(row.id)
-      ElMessage.success('删除成功')
+      msgSuccess('删除成功')
       loadList()
     })
     .catch(() => {

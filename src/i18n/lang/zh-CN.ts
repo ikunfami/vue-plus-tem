@@ -55,6 +55,7 @@ export default {
     basicTest: '基础测试',
     permissionSwitch: '权限切换',
     permissionDemo: '权限控制',
+    icon: '图标管理',
   },
   navbar: {
     doc: '查看文档',

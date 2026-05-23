@@ -345,10 +345,11 @@
 </template>
 
 <script setup lang="ts">
+import { msgError, msgSuccess } from '@/utils/message'
 import { ref, reactive } from 'vue'
 import { Upload, Iphone, Message, ChatDotRound, Platform } from '@element-plus/icons-vue'
 import { useAppStore } from '@/store'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
 
 const app = useAppStore()
 
@@ -367,13 +368,13 @@ const basicForm = reactive({
 })
 
 const handleUpdateBasic = () => {
-  ElMessage.success('基本信息更新成功')
+  msgSuccess('基本信息更新成功')
 }
 
 const handleAvatarChange = (file: any) => {
   const url = URL.createObjectURL(file.raw)
   basicForm.avatar = url
-  ElMessage.success('头像上传成功')
+  msgSuccess('头像上传成功')
 }
 
 // 密码弹窗
@@ -392,10 +393,10 @@ const passwordRules = {
 
 const handleUpdatePassword = () => {
   if (passwordForm.newPassword !== passwordForm.confirmPassword) {
-    ElMessage.error('两次输入的密码不一致')
+    msgError('两次输入的密码不一致')
     return
   }
-  ElMessage.success('密码修改成功')
+  msgSuccess('密码修改成功')
   showPasswordDialog.value = false
   passwordForm.oldPassword = ''
   passwordForm.newPassword = ''
@@ -423,7 +424,7 @@ const handleResetPersonalization = async () => {
       }
     )
     app.resetConfig()
-    ElMessage.success('已还原到系统初始化配置')
+    msgSuccess('已还原到系统初始化配置')
   } catch {
     // 用户取消
   }

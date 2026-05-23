@@ -123,6 +123,7 @@
 </template>
 
 <script setup lang="ts">
+import { msgSuccess } from '@/utils/message'
 import { ref, reactive, onMounted, computed } from 'vue'
 import { Search, RefreshRight, Plus, Edit, Delete } from '@element-plus/icons-vue'
 import {
@@ -133,7 +134,7 @@ import {
   permissionOptions,
   type RoleItem,
 } from '@/api/role'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
 
 // 搜索表单
 const searchForm = reactive({
@@ -258,10 +259,10 @@ const handleSubmit = async () => {
   try {
     if (isEdit.value && currentId.value !== null) {
       await updateRole(currentId.value, { ...form })
-      ElMessage.success('角色更新成功')
+      msgSuccess('角色更新成功')
     } else {
       await createRole({ ...form })
-      ElMessage.success('角色创建成功')
+      msgSuccess('角色创建成功')
     }
     dialogVisible.value = false
     loadList()
@@ -278,7 +279,7 @@ const handleDelete = (row: RoleItem) => {
   })
     .then(async () => {
       await deleteRole(row.id)
-      ElMessage.success('删除成功')
+      msgSuccess('删除成功')
       loadList()
     })
     .catch(() => {

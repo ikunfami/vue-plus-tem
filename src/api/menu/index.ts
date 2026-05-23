@@ -123,6 +123,13 @@ const adminMenus: MenuItem[] = [
         ],
       },
       {
+        path: '/system/icon',
+        name: 'Icon',
+        component: 'views/System/Icon/index',
+        title: '图标管理',
+        icon: 'Picture',
+      },
+      {
         path: '/system/config',
         name: 'Config',
         component: 'views/System/Config/index',

@@ -221,8 +221,8 @@ npm run format
 6. **背景色与面板色分离** —— 内容区用 `--bg`，侧边栏/顶部用 `--panel-bg`。修改 `appStore.defaultBackgroundColor` 只会影响内容区，面板保持白色（亮色模式）。暗色模式下背景色由 CSS 变量 `:root.dark` 统一接管。
 7. **路由历史模式** —— 使用 `createWebHistory`，部署到非根路径时需要配置 `BASE_URL`。
 8. **Element Plus 组件使用** —— Element Plus 组件（如 `<el-button>`、`<el-card>` 等）和反馈类 API（如 `ElMessage.success()`、`ElMessageBox.confirm()`）均已通过 `unplugin-vue-components` / `unplugin-auto-import` 自动按需导入，**无需手动 `import` 组件或样式**。图标（如 `Plus`、`Search`）如直接在模板或 `<script setup>` 中使用，同样会自动导入；若需在 JS 中显式引用（如 `:icon="Plus"`），则需手动 `import { Plus } from '@element-plus/icons-vue'`。
-8. **修改自动生成文件** —— `auto-imports.d.ts`、`components.d.ts`、`.eslintrc-auto-import.json` 由插件自动生成，通常不应手动编辑；如误删，运行 `npm run dev` 即可重新生成。
+9. **自定义图标共享** —— 自定义图标通过 `useCustomIconStore` 统一管理，数据持久化到 `localStorage`（key：`vue_plus_custom_icons`）。`IconSelect` 组件与图标管理页面共享同一状态，增删改后自动同步刷新。
 
 ---
 
-> 最后更新：2026-05-23（修复 store 配置体系：补全 defaultBackgroundColor / 完善 resetConfig / 统一三端设置入口交互）
+> 最后更新：2026-05-23（新增 customIcon store；修复自定义图标悬停编辑图标缺失；修复图标选择器无法实时同步更新）

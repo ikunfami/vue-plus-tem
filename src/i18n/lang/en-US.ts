@@ -55,6 +55,7 @@ export default {
     basicTest: 'Basic Test',
     permissionSwitch: 'Permission Switch',
     permissionDemo: 'Permission Demo',
+    icon: 'Icon Management',
   },
   navbar: {
     doc: 'Documentation',

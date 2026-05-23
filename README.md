@@ -53,6 +53,8 @@
 - 全屏切换
 - 消息通知（红点提示）
 - 系统设置抽屉（语言、布局、主题、颜色）
+- 自定义图标管理（上传 / 重命名 / 删除，数据持久化到 localStorage）
+- 图标选择器组件（支持 Element Plus 图标 + 自定义图标混选）
 - 页面加载动画
 - 进度条（NProgress）
 - 路由切换动画
@@ -82,7 +84,8 @@
 │   ├── store/               # Pinia 状态管理
 │   │   ├── app.ts           # 应用状态（主题/布局/语言）
 │   │   ├── user.ts          # 用户状态
-│   │   └── menu.ts          # 菜单状态
+│   │   ├── menu.ts          # 菜单状态
+│   │   └── customIcon.ts    # 自定义图标状态（增删改 / localStorage 持久化）
 │   ├── utils/               # 工具函数
 │   │   ├── request.ts       # Axios 封装
 │   │   ├── http.ts          # HTTP 便捷方法

@@ -191,11 +191,11 @@ export function batchUpdateUsers(userIds: string[], data: unknown) {
 
 /*
 <script setup lang="ts">
+import { msgError, msgSuccess } from '@/utils/message'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { login } from '@/api/user'
 import { get } from '@/utils/http'
-import { ElMessage } from 'element-plus'
 
 const router = useRouter()
 const loading = ref(false)
@@ -211,10 +211,10 @@ async function onSubmitLogin() {
   
   try {
     await login(loginForm.value)
-    ElMessage.success('登录成功')
+    msgSuccess('登录成功')
     router.push('/')
   } catch (error) {
-    ElMessage.error('登录失败')
+    msgError('登录失败')
   } finally {
     loading.value = false
   }
@@ -232,7 +232,7 @@ async function loadOrders() {
     })
     console.log('订单列表:', orders)
   } catch (error) {
-    ElMessage.error('获取订单失败')
+    msgError('获取订单失败')
   }
 }
 </script>

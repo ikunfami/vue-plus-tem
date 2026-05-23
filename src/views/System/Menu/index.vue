@@ -154,10 +154,11 @@
 </template>
 
 <script setup lang="ts">
+import { msgSuccess } from '@/utils/message'
 import { ref, reactive, onMounted, computed } from 'vue'
 import { Search, RefreshRight, Plus, Edit, Delete, Refresh } from '@element-plus/icons-vue'
 import { getMenuTree, createMenu, updateMenu, deleteMenu, type SysMenu } from '@/api/menu'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
 import * as icons from '@element-plus/icons-vue'
 
 const iconMap = icons as Record<string, unknown>
@@ -285,10 +286,10 @@ const handleSubmit = async () => {
     const payload = { ...form }
     if (isEdit.value && currentId.value !== null) {
       await updateMenu(currentId.value, payload)
-      ElMessage.success('菜单更新成功')
+      msgSuccess('菜单更新成功')
     } else {
       await createMenu(payload)
-      ElMessage.success('菜单创建成功')
+      msgSuccess('菜单创建成功')
     }
     dialogVisible.value = false
     loadList()
@@ -305,7 +306,7 @@ const handleDelete = (row: SysMenu) => {
   })
     .then(async () => {
       await deleteMenu(row.id)
-      ElMessage.success('删除成功')
+      msgSuccess('删除成功')
       loadList()
     })
     .catch(() => {

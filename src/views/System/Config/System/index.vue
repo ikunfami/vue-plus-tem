@@ -276,21 +276,22 @@
 </template>
 
 <script setup lang="ts">
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { msgSuccess } from '@/utils/message'
+import { ElMessageBox } from 'element-plus'
 import { useAppStore } from '@/store'
 
 const app = useAppStore()
 
 function handleSave() {
   // TODO: 实际项目中可在此调用 API 将配置同步到后端
-  ElMessage.success('配置已保存')
+  msgSuccess('配置已保存')
 }
 
 async function handleReset() {
   try {
     await ElMessageBox.confirm('确定恢复默认配置吗？', '提示', { type: 'warning' })
     app.resetConfig()
-    ElMessage.success('默认配置已恢复')
+    msgSuccess('默认配置已恢复')
   } catch {
     // 取消
   }

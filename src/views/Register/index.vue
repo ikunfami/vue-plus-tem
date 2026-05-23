@@ -66,10 +66,11 @@
 </template>
 
 <script setup lang="ts">
+import { msgError, msgSuccess } from '@/utils/message'
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { config } from '@/config'
-import { ElMessage } from 'element-plus'
+
 import type { FormInstance, FormRules } from 'element-plus'
 
 const router = useRouter()
@@ -113,11 +114,11 @@ const handleRegister = async () => {
 
   loading.value = true
   try {
-    ElMessage.success('注册成功，请登录')
+    msgSuccess('注册成功，请登录')
     router.push('/login')
   } catch (error: any) {
     console.error('Register error:', error)
-    ElMessage.error(error.message || '注册失败，请重试')
+    msgError(error.message || '注册失败，请重试')
   } finally {
     loading.value = false
   }

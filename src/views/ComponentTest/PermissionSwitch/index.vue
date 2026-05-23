@@ -67,10 +67,10 @@
 </template>
 
 <script setup lang="ts">
+import { msgSuccess } from '@/utils/message'
 import { computed } from 'vue'
 import { useUserStore } from '@/store/user'
 import { resetDynamicRoutes } from '@/router/guard'
-import { ElMessage } from 'element-plus'
 
 const userStore = useUserStore()
 
@@ -157,7 +157,7 @@ function switchRole(role: RoleItem) {
   // 重置动态路由状态，下次导航时会重新加载菜单
   resetDynamicRoutes()
 
-  ElMessage.success(`已切换到「${role.name}」角色，即将刷新页面`)
+  msgSuccess(`已切换到「${role.name}」角色，即将刷新页面`)
 
   // 刷新页面以重新加载动态路由和菜单
   setTimeout(() => {
