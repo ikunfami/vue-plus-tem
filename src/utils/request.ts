@@ -32,7 +32,12 @@ const request: AxiosInstance = axios.create({
   },
 })
 
-// 请求拦截器
+/**
+ * 请求拦截器
+ * 1. 根据 apiName 动态切换 baseURL 和 timeout
+ * 2. 按需显示请求 loading
+ * 3. 自动注入 Bearer Token
+ */
 request.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     // 从请求配置中获取 apiName，默认为 'main'
@@ -62,7 +67,12 @@ request.interceptors.request.use(
   }
 )
 
-// 响应拦截器
+/**
+ * 响应拦截器
+ * 1. 关闭请求 loading
+ * 2. 直接返回 response.data
+ * 3. 错误时弹出消息提示
+ */
 request.interceptors.response.use(
   (response: AxiosResponse) => {
     hideRequestLoading()

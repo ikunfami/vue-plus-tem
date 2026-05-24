@@ -3,28 +3,54 @@
  * 供 Watermark 组件和 v-watermark 指令共用
  */
 
+/** 水印配置选项 */
 export interface WatermarkOptions {
+  /** 水印文字内容（单行或多行） */
   text?: string | string[]
+  /** 水印图片 URL */
   image?: string
+  /** 文字字号，默认 14px */
   fontSize?: number
+  /** 文字字体，默认 sans-serif */
   fontFamily?: string
+  /** 文字颜色，默认 rgba(0, 0, 0, 0.12) */
   color?: string
+  /** 旋转角度（度），默认 -30 */
   rotate?: number
+  /** 水平间距，默认 120 */
   gapX?: number
+  /** 垂直间距，默认 60 */
   gapY?: number
+  /** 透明度，默认 1 */
   opacity?: number
+  /** 画布宽度 */
   width?: number
+  /** 画布高度 */
   height?: number
+  /** 图片宽度 */
   imageWidth?: number
+  /** 图片高度 */
   imageHeight?: number
 }
 
+/**
+ * 将水印文本转换为文字行数组
+ * @param text - 单行字符串或字符串数组
+ * @returns 过滤掉空值后的文字行数组
+ */
 export function getTextLines(text?: string | string[]): string[] {
   if (!text) return []
   if (Array.isArray(text)) return text.filter(Boolean)
   return [text]
 }
 
+/**
+ * 测量文字在 Canvas 上的绘制尺寸
+ * @param ctx - Canvas 2D 上下文
+ * @param lines - 文字行数组
+ * @param fontSize - 字号
+ * @returns 文字块的宽度和高度
+ */
 function measureTextSize(ctx: CanvasRenderingContext2D, lines: string[], fontSize: number) {
   let maxWidth = 0
   const totalHeight = lines.length * (fontSize + 4)
@@ -37,6 +63,8 @@ function measureTextSize(ctx: CanvasRenderingContext2D, lines: string[], fontSiz
 
 /**
  * 绘制文字水印，返回 base64 DataURL
+ * @param options - 水印配置选项
+ * @returns 水印图片的 base64 DataURL，无文字内容时返回空字符串
  */
 export function drawTextWatermark(options: WatermarkOptions): string {
   const lines = getTextLines(options.text)
@@ -93,6 +121,8 @@ export function drawTextWatermark(options: WatermarkOptions): string {
 
 /**
  * 绘制图片水印，返回 base64 DataURL
+ * @param options - 水印配置选项，必须包含 image 字段
+ * @returns Promise<base64 DataURL>，加载失败或无图片时返回空字符串
  */
 export function drawImageWatermark(options: WatermarkOptions): Promise<string> {
   return new Promise((resolve) => {

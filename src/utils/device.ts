@@ -3,14 +3,25 @@
  * 从 navigator.userAgent / userAgentData 解析浏览器、操作系统、品牌、型号等信息
  */
 
+/**
+ * 解析后的设备信息
+ */
 export interface ParsedDeviceInfo {
+  /** 设备名称，如 "Windows PC" / "iPhone" / "Samsung Galaxy" */
   name: string
+  /** 设备品牌，如 "Apple" / "Samsung" / "Xiaomi" */
   brand: string
+  /** 设备型号，如 "iPhone 15 Pro" / "SM-S918B" */
   model: string
+  /** 设备类型：pc 或 mobile */
   type: 'pc' | 'mobile'
+  /** 操作系统，如 "Windows 11" / "iOS 17" / "Android 14" */
   os: string
+  /** 浏览器名称及版本，如 "Chrome 125" / "Safari 17" */
   browser: string
+  /** CPU 逻辑核心数 */
   cpuCores: number
+  /** 设备内存大小（GB），浏览器不支持时返回 null */
   memoryGB: number | null
 }
 
@@ -35,6 +46,8 @@ async function getDeviceModelFromClientHints(): Promise<string> {
 
 /**
  * 从 userAgent 字符串提取 Android 品牌和型号
+ * @param ua - navigator.userAgent 字符串
+ * @returns 解析出的 brand 和 model
  */
 function parseAndroidBrandModel(ua: string): { brand: string; model: string } {
   const uaLower = ua.toLowerCase()
@@ -94,7 +107,9 @@ function parseAndroidBrandModel(ua: string): { brand: string; model: string } {
 }
 
 /**
- * 解析 userAgent 获取设备信息
+ * 异步解析当前设备的完整信息
+ * 综合使用 navigator.userAgentData（Client Hints）和 navigator.userAgent
+ * @returns 包含名称、品牌、型号、系统、浏览器、硬件信息的设备对象
  */
 export async function parseDeviceInfo(): Promise<ParsedDeviceInfo> {
   const ua = navigator.userAgent
@@ -190,6 +205,8 @@ export async function parseDeviceInfo(): Promise<ParsedDeviceInfo> {
 
 /**
  * 同步解析 userAgent（旧版兼容，不含 Client Hints）
+ * @param ua - 要解析的 userAgent 字符串，默认使用当前浏览器的 navigator.userAgent
+ * @returns 基础设备信息（不含品牌、型号、硬件信息）
  */
 export function parseUserAgent(
   ua = navigator.userAgent
@@ -203,6 +220,11 @@ export function parseUserAgent(
   }
 }
 
+/**
+ * 同步解析 userAgent 的内部实现
+ * @param ua - userAgent 字符串
+ * @returns 完整 ParsedDeviceInfo（品牌型号等字段为空）
+ */
 function parseDeviceInfoSync(ua: string): ParsedDeviceInfo {
   const uaLower = ua.toLowerCase()
 
@@ -236,7 +258,8 @@ function parseDeviceInfoSync(ua: string): ParsedDeviceInfo {
 }
 
 /**
- * 获取当前格式化时间
+ * 获取当前时间的格式化字符串
+ * @returns "YYYY-MM-DD HH:mm:ss" 格式的时间字符串
  */
 export function getCurrentTime(): string {
   const now = new Date()
@@ -247,6 +270,7 @@ export function getCurrentTime(): string {
 /**
  * 通过公共 API 获取 IP 和地理位置
  * 使用 ipapi.co（免费，无需 key，有速率限制）
+ * @returns 包含 ip 和 location 的对象，失败时返回 "未知" / "未知位置"
  */
 export async function fetchIpLocation(): Promise<{
   ip: string
