@@ -125,6 +125,7 @@ import { msgError, msgSuccess } from '@/utils/message'
 import { useUserStore } from '@/store/user'
 import { config } from '@/config'
 import { login, getUserInfo } from '@/api'
+import { useAppStore } from '@/store'
 import { QuestionFilled } from '@element-plus/icons-vue'
 
 import type { FormInstance, FormRules } from 'element-plus'
@@ -204,6 +205,10 @@ const handleLogin = async () => {
     })
 
     msgSuccess('登录成功')
+
+    // 标记本次为新登录，用于首次登录指引
+    const appStore = useAppStore()
+    appStore.setIsNewLogin(true)
 
     // 跳转到目标页面或首页
     const redirect = (route.query.redirect as string) || config.routes.homePath

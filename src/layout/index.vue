@@ -1,13 +1,19 @@
 <script setup lang="ts">
-import { computed, ref, provide, nextTick } from 'vue'
+import { computed, ref, provide, nextTick, onMounted } from 'vue'
 import { useAppStore } from '@/store'
 import { useTagViewStore } from '@/store/tagView'
 import LeftTopBottom from './components/LeftTopBottom.vue'
 import TopBottom from './components/TopBottom.vue'
 import TopLeftRight from './components/TopLeftRight.vue'
+import { useOnboarding } from '@/components/OnboardingGuide/useOnboarding'
 
 const app = useAppStore()
 const tagViewStore = useTagViewStore()
+const { startGuide } = useOnboarding()
+
+onMounted(() => {
+  startGuide()
+})
 
 const layoutMap = {
   'left-top-bottom': LeftTopBottom,

@@ -174,6 +174,7 @@ vuePlusTemplate/
 - **动态主题色**：通过 `applyPrimaryColor()` 修改 `--el-color-primary*` 和 `--accent` 系列变量。
 - **动态背景色**：亮色模式内容区背景由 `appStore.defaultBackgroundColor` 控制（默认 `#F3F6FB`），通过 `applyBackgroundColor()` 应用到 `--bg` 变量；暗色模式下自动移除 `--bg` 内联样式，让 `:root.dark` 的暗色变量生效。面板（侧边栏/顶部）始终使用 `--panel-bg`（亮色 `#fff`）。
 - **全局搜索**：`app.showGlobalSearch` 控制是否显示，`app.globalSearchStyle` 控制样式（`icon` 图标按钮 / `input` 输入框），支持 `Ctrl+K` 快捷键唤起。配置同步在系统设置抽屉、系统配置页面和个人设置个性化板块。
+- **登录指引**：`app.enableGuide` 控制是否启用新用户登录指引，默认 `true`。关闭后登录不再唤起指引流程。
 
 ### 4.3 TypeScript（`tsconfig.app.json`）
 - 继承 `@vue/tsconfig/tsconfig.dom.json`。
@@ -230,7 +231,8 @@ npm run format
 10. **全局搜索配置** —— `showGlobalSearch` / `globalSearchStyle` 等配置项在 `config/index.ts` 定义，由 `app.ts` store 管理，同步作用于顶部导航栏、系统设置抽屉、系统配置页面和个人设置个性化板块。
 11. **登录页测试账号** —— 登录页右侧悬浮按钮可唤起测试账号 Dialog，点击卡片自动填充用户名密码并提示切换成功。
 12. **TagView 首页置顶** —— 多标签页中首页始终排在第一位；若标签栏中无首页，路由切换后会自动添加。
+13. **登录指引开关** —— `config.app.enableGuide` 控制是否启用新用户登录指引，`app.ts` store 同步管理 `enableGuide` / `setEnableGuide`。关闭后登录不再唤起指引，切换账号也不会重新触发。
 
 ---
 
-> 最后更新：2026-05-24（新增登录页测试账号悬浮按钮 / TagView 首页置顶 / Mock 数据服务；完善系统管理页面（用户/角色/权限/菜单）；API 层重构简化）
+> 最后更新：2026-05-24（新增 `enableGuide` 登录指引开关配置 / 登录页测试账号悬浮按钮 / TagView 首页置顶 / Mock 数据服务；完善系统管理页面（用户/角色/权限/菜单）；API 层重构简化）

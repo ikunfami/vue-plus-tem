@@ -88,8 +88,20 @@ export const useAppStore = defineStore(
     // 是否显示快捷导航
     const showQuickNav = ref(config.app.showQuickNav)
 
+    // 是否启用登录指引
+    const enableGuide = ref(config.app.enableGuide)
+
     // 系统版本
     const version = ref(config.app.version)
+
+    // 是否已完成首次登录指引
+    const hasShownGuide = ref(false)
+
+    // 上次完成指引的用户 ID（用于切换账号后重新展示）
+    const lastGuideUserId = ref('')
+
+    // 本次是否为新登录（会话级，不持久化）
+    const isNewLogin = ref(false)
 
     // 功能开关
     const features = ref({ ...config.features })
@@ -193,6 +205,26 @@ export const useAppStore = defineStore(
       showQuickNav.value = val
     }
 
+    // 设置是否启用登录指引
+    function setEnableGuide(val: boolean) {
+      enableGuide.value = val
+    }
+
+    // 设置是否已完成指引
+    function setHasShownGuide(val: boolean) {
+      hasShownGuide.value = val
+    }
+
+    // 设置上次完成指引的用户 ID
+    function setLastGuideUserId(val: string) {
+      lastGuideUserId.value = val
+    }
+
+    // 设置本次是否为新登录
+    function setIsNewLogin(val: boolean) {
+      isNewLogin.value = val
+    }
+
     // 设置功能开关
     function setFeatures(val: typeof config.features) {
       features.value = { ...val }
@@ -233,7 +265,11 @@ export const useAppStore = defineStore(
       globalSearchStyle.value = config.app.globalSearchStyle
       showRefreshButton.value = config.app.showRefreshButton
       showQuickNav.value = config.app.showQuickNav
+      enableGuide.value = config.app.enableGuide
       version.value = config.app.version
+      hasShownGuide.value = false
+      lastGuideUserId.value = ''
+      isNewLogin.value = false
       features.value = { ...config.features }
       message.value = { ...config.message }
       pagination.value = { ...config.pagination }
@@ -270,6 +306,10 @@ export const useAppStore = defineStore(
       globalSearchStyle,
       showRefreshButton,
       showQuickNav,
+      enableGuide,
+      hasShownGuide,
+      lastGuideUserId,
+      isNewLogin,
       version,
       features,
       message,
@@ -292,6 +332,10 @@ export const useAppStore = defineStore(
       setGlobalSearchStyle,
       setShowRefreshButton,
       setShowQuickNav,
+      setEnableGuide,
+      setHasShownGuide,
+      setLastGuideUserId,
+      setIsNewLogin,
       setFeatures,
       setMessage,
       setPagination,
