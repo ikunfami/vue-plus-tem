@@ -124,8 +124,8 @@ import {
   Download,
   Top,
 } from '@element-plus/icons-vue'
-import ContextMenu from '@/components/system/ContextMenu/index.vue'
-import type { ContextMenuItem } from '@/components/system/ContextMenu/index.vue'
+import ContextMenu from '@/components/System/ContextMenu/index.vue'
+import type { ContextMenuItem } from '@/components/System/ContextMenu/index.vue'
 
 const logs = ref<{ message: string; time: string; type: any }[]>([])
 

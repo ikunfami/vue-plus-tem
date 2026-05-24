@@ -158,7 +158,7 @@
 </template>
 
 <script setup lang="ts">
-import Watermark from '@/components/system/Watermark/index.vue'
+import Watermark from '@/components/System/Watermark/index.vue'
 </script>
 
 <style scoped lang="scss">

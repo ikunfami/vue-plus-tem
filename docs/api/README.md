@@ -14,6 +14,7 @@
 | [菜单模块](./menu.md) | `src/api/menu/` | 动态路由菜单/菜单管理 CRUD |
 | [权限模块](./permission.md) | `src/api/permission/` | 权限树/权限管理 CRUD |
 | [角色模块](./role.md) | `src/api/role/` | 角色管理 CRUD/内置权限选项 |
+| [上传Key模块](./uploadKey.md) | `src/api/uploadKey/` | 上传Key管理/上传需求配置获取 |
 | [埋点模块](./track.md) | `src/api/track/` | 埋点数据批量上报 |
 
 ---

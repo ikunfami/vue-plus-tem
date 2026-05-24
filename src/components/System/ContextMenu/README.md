@@ -7,7 +7,7 @@
 ## 组件路径
 
 ```
-src/components/system/ContextMenu/index.vue
+src/components/System/ContextMenu/index.vue
 ```
 
 ---
@@ -69,8 +69,8 @@ export interface ContextMenuItem {
 </template>
 
 <script setup lang="ts">
-import ContextMenu from '@/components/system/ContextMenu/index.vue'
-import type { ContextMenuItem } from '@/components/system/ContextMenu/index.vue'
+import ContextMenu from '@/components/System/ContextMenu/index.vue'
+import type { ContextMenuItem } from '@/components/System/ContextMenu/index.vue'
 import { Refresh, Close, Delete } from '@element-plus/icons-vue'
 
 const menuItems: ContextMenuItem[] = [
@@ -113,8 +113,8 @@ const menuItems: ContextMenuItem[] = [
 </template>
 
 <script setup lang="ts">
-import ContextMenu from '@/components/system/ContextMenu/index.vue'
-import type { ContextMenuItem } from '@/components/system/ContextMenu/index.vue'
+import ContextMenu from '@/components/System/ContextMenu/index.vue'
+import type { ContextMenuItem } from '@/components/System/ContextMenu/index.vue'
 
 interface ListItem {
   id: number
@@ -145,7 +145,7 @@ function handleDelete(item: ListItem) {
 
 ### 在 TagView 中的实际应用
 
-组件已应用于 `src/components/system/TagView/index.vue`，为每个标签页提供右键菜单：
+组件已应用于 `src/components/System/TagView/index.vue`，为每个标签页提供右键菜单：
 
 ```vue
 <ContextMenu

@@ -54,7 +54,7 @@
 
 ### Mock 数据
 - 集成 `vite-plugin-mock`，本地开发无需后端即可联调
-- 覆盖用户、菜单、权限、角色等常用接口
+- 覆盖用户、菜单、权限、角色、上传Key等常用接口
 
 ### 多标签页
 - 首页标签始终固定在第一位
@@ -185,6 +185,7 @@ npm run format
 | `app.showGlobalSearch` | 是否显示全局搜索 | `true` |
 | `app.globalSearchStyle` | 全局搜索样式（`icon` 图标按钮 / `input` 输入框） | `icon` |
 | `app.enableGuide` | 是否启用新用户登录指引 | `true` |
+| `app.showWatermark` | 是否显示全局水印 | `true` |
 | `api.main.baseURL` | 主 API 地址 | 读取 `VITE_API_BASE_URL` |
 | `routes.whiteList` | 免登录路由白名单 | `['/','/login','/register','/404']` |
 

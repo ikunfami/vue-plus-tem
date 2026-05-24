@@ -137,6 +137,13 @@
           </el-col>
         </el-row>
         <el-row :gutter="20">
+          <el-col :span="8">
+            <el-form-item label="显示全局水印">
+              <el-switch v-model="app.showWatermark" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
           <el-col v-if="app.showGlobalSearch" :span="8">
             <el-form-item label="搜索框样式">
               <el-select v-model="app.globalSearchStyle" style="width: 100%">

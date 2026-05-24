@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useAppStore } from '@/store'
-import BaseMenu from '@/components/system/BaseMenu/index.vue'
-import TopNavBar from '@/components/system/TopNavBar/index.vue'
-import TagView from '@/components/system/TagView/index.vue'
+import BaseMenu from '@/components/System/BaseMenu/index.vue'
+import TopNavBar from '@/components/System/TopNavBar/index.vue'
+import TagView from '@/components/System/TagView/index.vue'
 
 const app = useAppStore()
 </script>

@@ -22,7 +22,7 @@ interface MenuItemData {
 
 ## 使用方式
 
-由于组件放在 `src/components/system/` 下，会被 `unplugin-vue-components` 自动注册，**无需手动 import**。
+由于组件放在 `src/components/System/` 下，会被 `unplugin-vue-components` 自动注册，**无需手动 import**。
 
 ```vue
 <template>

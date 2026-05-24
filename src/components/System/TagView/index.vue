@@ -40,9 +40,9 @@ import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/store'
 import { useTagViewStore } from '@/store/tagView'
 import { Close, ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
-import ContextMenu from '@/components/system/ContextMenu/index.vue'
+import ContextMenu from '@/components/System/ContextMenu/index.vue'
 import type { TagView } from '@/store/tagView'
-import type { ContextMenuItem } from '@/components/system/ContextMenu/index.vue'
+import type { ContextMenuItem } from '@/components/System/ContextMenu/index.vue'
 
 const route = useRoute()
 const router = useRouter()

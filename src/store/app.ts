@@ -91,6 +91,9 @@ export const useAppStore = defineStore(
     // 是否启用登录指引
     const enableGuide = ref(config.app.enableGuide)
 
+    // 是否显示全局水印
+    const showWatermark = ref(config.app.showWatermark)
+
     // 系统版本
     const version = ref(config.app.version)
 
@@ -210,6 +213,11 @@ export const useAppStore = defineStore(
       enableGuide.value = val
     }
 
+    // 设置是否显示全局水印
+    function setShowWatermark(val: boolean) {
+      showWatermark.value = val
+    }
+
     // 设置是否已完成指引
     function setHasShownGuide(val: boolean) {
       hasShownGuide.value = val
@@ -266,6 +274,7 @@ export const useAppStore = defineStore(
       showRefreshButton.value = config.app.showRefreshButton
       showQuickNav.value = config.app.showQuickNav
       enableGuide.value = config.app.enableGuide
+      showWatermark.value = config.app.showWatermark
       version.value = config.app.version
       hasShownGuide.value = false
       lastGuideUserId.value = ''
@@ -307,6 +316,7 @@ export const useAppStore = defineStore(
       showRefreshButton,
       showQuickNav,
       enableGuide,
+      showWatermark,
       hasShownGuide,
       lastGuideUserId,
       isNewLogin,
@@ -333,6 +343,7 @@ export const useAppStore = defineStore(
       setShowRefreshButton,
       setShowQuickNav,
       setEnableGuide,
+      setShowWatermark,
       setHasShownGuide,
       setLastGuideUserId,
       setIsNewLogin,

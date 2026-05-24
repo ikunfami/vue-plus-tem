@@ -156,7 +156,7 @@ import * as elementIcons from '@element-plus/icons-vue'
 import { ref, computed } from 'vue'
 import { Search, Upload, Delete, Edit } from '@element-plus/icons-vue'
 
-import IconSelect from '@/components/system/IconSelect/index.vue'
+import IconSelect from '@/components/System/IconSelect/index.vue'
 import { useCustomIconStore } from '@/store'
 
 const elementIconsMap = elementIcons as Record<string, unknown>

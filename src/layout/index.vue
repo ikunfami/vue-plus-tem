@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, provide, nextTick, onMounted } from 'vue'
+import { computed, ref, provide, nextTick, onMounted, watch } from 'vue'
 import { useAppStore } from '@/store'
 import { useTagViewStore } from '@/store/tagView'
+import { useUserStore } from '@/store/user'
+import { drawTextWatermark } from '@/utils/watermark'
 import LeftTopBottom from './components/LeftTopBottom.vue'
 import TopBottom from './components/TopBottom.vue'
 import TopLeftRight from './components/TopLeftRight.vue'
@@ -9,6 +11,7 @@ import { useOnboarding } from '@/components/OnboardingGuide/useOnboarding'
 
 const app = useAppStore()
 const tagViewStore = useTagViewStore()
+const userStore = useUserStore()
 const { startGuide } = useOnboarding()
 
 onMounted(() => {
@@ -34,6 +37,38 @@ const refreshPage = () => {
   })
 }
 provide('refreshPage', refreshPage)
+
+// ========== 全局水印 ==========
+const watermarkBg = ref('')
+
+/** 替换水印文字中的占位符 */
+const resolvedWatermarkText = computed(() => {
+  const raw = '{username}'
+  return raw.replace(/\{username\}/g, userStore.userInfo.username || '未知用户')
+})
+
+function renderGlobalWatermark() {
+  if (!app.showWatermark || !userStore.isLoggedIn) {
+    watermarkBg.value = ''
+    return
+  }
+  const isDark = document.documentElement.classList.contains('dark')
+  watermarkBg.value = drawTextWatermark({
+    text: resolvedWatermarkText.value,
+    fontSize: 14,
+    color: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
+    rotate: -30,
+    gapX: 180,
+    gapY: 120,
+    opacity: 1,
+  })
+}
+
+watch(
+  () => [app.showWatermark, userStore.isLoggedIn, resolvedWatermarkText.value, app.themeMode],
+  renderGlobalWatermark,
+  { immediate: true }
+)
 </script>
 
 <template>
@@ -44,6 +79,16 @@ provide('refreshPage', refreshPage)
       </keep-alive>
     </router-view>
   </component>
+
+  <!-- 全局水印层 -->
+  <div
+    v-if="watermarkBg"
+    class="global-watermark"
+    :style="{
+      backgroundImage: `url(${watermarkBg})`,
+      zIndex: 9999,
+    }"
+  />
 </template>
 
 <style lang="scss">
@@ -120,5 +165,13 @@ provide('refreshPage', refreshPage)
   padding: 20px;
   overflow: auto;
   min-width: 0;
+}
+
+// ===== 全局水印层 =====
+.global-watermark {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
 }
 </style>

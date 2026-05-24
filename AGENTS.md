@@ -78,7 +78,7 @@ vuePlusTemplate/
 │   │   ├── Gateway/index.vue
 │   │   ├── 404/index.vue
 │   │   ├── Dashboard/         # 仪表盘（分析页/工作台）
-│   │   ├── System/            # 系统管理（用户/角色/菜单/部门/日志/配置）
+│   │   ├── System/            # 系统管理（用户/角色/菜单/部门/日志/配置/上传）
 │   │   ├── Product/           # 商品管理（列表/分类/品牌）
 │   │   ├── Order/             # 订单管理（列表/退款）
 │   │   ├── Statistics/        # 数据统计（销售/用户）
@@ -91,7 +91,10 @@ vuePlusTemplate/
 │   │       └── IconSelect/    # 图标选择器
 │   ├── api/                   # API 接口
 │   │   ├── user/              # 用户相关（登录/登出/信息/刷新Token/改密）
-│   │   └── menu/              # 菜单数据（按角色返回模拟动态路由）
+│   │   ├── menu/              # 菜单数据（按角色返回模拟动态路由）
+│   │   ├── permission/        # 权限管理
+│   │   ├── role/              # 角色管理
+│   │   └── uploadKey/         # 上传Key管理/上传需求配置
 │   └── utils/
 │       ├── request.ts         # Axios 封装实例（拦截器/baseURL）
 │       ├── http.ts            # HTTP 便捷方法（get/post/put/del）
@@ -238,4 +241,4 @@ npm run format
 
 ---
 
-> 最后更新：2026-05-24（新增设备信息管理页面 / `device.ts` UA 解析工具 / `enableGuide` 登录指引开关配置 / 登录页测试账号悬浮按钮 / TagView 首页置顶 / Mock 数据服务；完善系统管理页面（用户/角色/权限/菜单）；API 层重构简化）
+> 最后更新：2026-05-24（新增上传管理页面 / 上传Key配置接口 / `showWatermark` 水印开关；新增设备信息管理页面 / `device.ts` UA 解析工具 / `enableGuide` 登录指引开关配置 / 登录页测试账号悬浮按钮 / TagView 首页置顶 / Mock 数据服务；完善系统管理页面（用户/角色/权限/菜单/上传）；API 层重构简化）

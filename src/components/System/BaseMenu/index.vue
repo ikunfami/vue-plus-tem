@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import MenuItem from '@/components/system/MenuItem/index.vue'
+import MenuItem from '@/components/System/MenuItem/index.vue'
 import { useAppStore } from '@/store'
 import { useMenuStore } from '@/store/menu'
 

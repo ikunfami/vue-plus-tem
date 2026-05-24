@@ -71,6 +71,8 @@ export interface AppConfig {
     showQuickNav: boolean
     /** 是否启用登录指引 */
     enableGuide: boolean
+    /** 是否显示全局水印 */
+    showWatermark: boolean
   }
 
   /**
@@ -184,6 +186,7 @@ export const config: AppConfig = {
     showRefreshButton: true,
     showQuickNav: true,
     enableGuide: true,
+    showWatermark: true,
   },
 
   routes: {

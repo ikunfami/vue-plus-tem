@@ -96,6 +96,13 @@ const adminMenus = [
         icon: 'Picture',
       },
       {
+        path: '/system/upload',
+        name: 'Upload',
+        component: 'views/System/Upload/index',
+        title: '上传管理',
+        icon: 'Upload',
+      },
+      {
         path: '/system/config',
         name: 'Config',
         component: 'views/System/Config/index',
