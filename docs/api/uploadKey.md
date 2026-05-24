@@ -61,7 +61,7 @@ function getUploadKeyConfig(
   excludeId?: number
 ): Promise<{
   valid: boolean
-  config?: { allowedTypes: string[]; maxSize: number; maxCount: number }
+  config?: { allowedTypes: string[]; maxSize: number; maxCount: number; uploadUrl: string }
   message?: string
 }>
 ```
@@ -75,7 +75,7 @@ function getUploadKeyConfig(
 
 **返回说明**：
 
-- `valid = true`：Key 存在且处于 `active` 状态，返回 `config`（包含 `allowedTypes`、`maxSize`、`maxCount`）
+- `valid = true`：Key 存在且处于 `active` 状态，返回 `config`（包含 `allowedTypes`、`maxSize`、`maxCount`、`uploadUrl`）
 - `valid = false`：Key 不存在、已禁用，或是被排除的自身记录
 
 > 该接口可用于：
@@ -94,6 +94,7 @@ interface UploadKeyItem {
   allowedTypes: string[] // 允许的文件类型
   maxSize: number        // 最大文件大小（MB）
   maxCount: number       // 最大上传数量
+  uploadUrl: string      // 上传接口地址
   status: 'active' | 'inactive'
   createTime: string
   remark?: string

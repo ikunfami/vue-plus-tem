@@ -269,6 +269,13 @@ const adminMenus = [
         title: '埋点测试',
         icon: 'DataAnalysis',
       },
+      {
+        path: '/component-test/upload',
+        name: 'UploadTest',
+        component: 'views/ComponentTest/Upload/index',
+        title: '上传测试',
+        icon: 'UploadFilled',
+      },
     ],
   },
   {
@@ -330,6 +337,13 @@ const adminMenus = [
         component: 'views/ApiDocs/Role/index',
         title: '角色模块',
         icon: 'UserFilled',
+      },
+      {
+        path: '/api-docs/upload-key',
+        name: 'ApiDocsUploadKey',
+        component: 'views/ApiDocs/UploadKey/index',
+        title: '上传Key模块',
+        icon: 'Upload',
       },
       {
         path: '/api-docs/track',

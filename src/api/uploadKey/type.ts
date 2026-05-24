@@ -15,6 +15,8 @@ export interface UploadKeyItem {
   maxSize: number
   /** 最大上传数量 */
   maxCount: number
+  /** 上传地址 */
+  uploadUrl: string
   /** 状态：active-启用 inactive-禁用 */
   status: 'active' | 'inactive'
   /** 创建时间 */

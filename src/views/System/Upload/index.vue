@@ -58,6 +58,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="maxCount" label="最大数量" width="90" align="center" />
+        <el-table-column prop="uploadUrl" label="上传地址" min-width="180" show-overflow-tooltip />
         <el-table-column prop="status" label="状态" width="100" align="center">
           <template #default="{ row }">
             <el-switch
@@ -112,6 +113,12 @@
             v-model="form.key"
             :disabled="isEdit"
             placeholder="请输入英文标识，如：common_image"
+          />
+        </el-form-item>
+        <el-form-item label="上传地址" prop="uploadUrl">
+          <el-input
+            v-model="form.uploadUrl"
+            placeholder="请输入上传接口地址，如 /api/upload/image"
           />
         </el-form-item>
         <el-form-item label="文件类型" prop="allowedTypes">
@@ -273,6 +280,7 @@ const form = reactive({
   allowedTypes: [] as string[],
   maxSize: 10,
   maxCount: 5,
+  uploadUrl: '',
   status: 'active' as 'active' | 'inactive',
   remark: '',
 })
@@ -315,6 +323,7 @@ const resetForm = () => {
   form.allowedTypes = []
   form.maxSize = 10
   form.maxCount = 5
+  form.uploadUrl = ''
   form.status = 'active'
   form.remark = ''
   currentId.value = null
@@ -334,6 +343,7 @@ const handleEdit = (row: UploadKeyItem) => {
   form.allowedTypes = [...row.allowedTypes]
   form.maxSize = row.maxSize
   form.maxCount = row.maxCount
+  form.uploadUrl = row.uploadUrl || ''
   form.status = row.status
   form.remark = row.remark || ''
   dialogVisible.value = true
