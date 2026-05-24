@@ -4,7 +4,7 @@
 
 本项目采用**本地静态路由 + 动态路由**的混合模式：
 
-- **本地静态路由**：应用启动时加载的基础路由（登录、首页等）
+- **本地静态路由**：应用启动时加载的基础路由（登录、首页、个人中心、设备信息等）
 - **动态路由**：用户登录后从后端 API 获取的权限路由
 
 ## 🏗️ 架构设计
@@ -13,14 +13,11 @@
 
 ```
 src/router/
-├── index.ts          # 主路由入口，创建路由器实例
-├── routes.ts         # 本地静态路由配置
-├── utils.ts          # 路由转换工具函数
-├── guard.ts          # 路由守卫和动态路由加载逻辑
+├── index.ts          # 主路由入口，创建 Vue Router 实例
+├── routes.ts         # 本地静态路由配置 + 404 兜底路由
+├── utils.ts          # 动态路由转换工具（菜单数据 → RouteRecordRaw）
+├── guard.ts          # 路由守卫、动态路由加载、埋点追踪
 └── README.md         # 本文档
-
-src/api/
-└── menu.ts           # 菜单/路由 API 接口
 ```
 
 ### 工作流程
@@ -38,7 +35,7 @@ src/api/
    ↓
 6. 调用 API 获取菜单数据 (api/menu.ts)
    ↓
-7. 转换为路由配置 (utils.ts)
+7. 转换为路由配置 (utils.ts 的 generateRoutes)
    ↓
 8. 动态添加到路由器
    ↓
@@ -49,22 +46,26 @@ src/api/
 
 ### 1. 添加本地静态路由
 
-在 `src/router/routes.ts` 中添加：
+在 `src/router/routes.ts` 中引入组件并添加到 `constantRoutes` 数组：
 
 ```typescript
+import DeviceInfo from '@/views/DeviceInfo/index.vue'
+;(DeviceInfo as any).name = 'DeviceInfo'
+
 export const constantRoutes: RouteRecordRaw[] = [
   {
-    path: '/login',
-    name: 'Login',
-    component: Login,
+    path: '/device-info',
+    name: 'DeviceInfo',
+    component: DeviceInfo,
     meta: {
-      title: '登录',
+      title: '设备信息',
       hidden: true, // 不在菜单中显示
     },
   },
-  // ... 其他路由
 ]
 ```
+
+> **注意**：为组件手动设置 `name` 属性，供 `keep-alive` 的 `include` 匹配使用。
 
 ### 2. 配置动态路由 API
 
@@ -99,7 +100,7 @@ export const constantRoutes: RouteRecordRaw[] = [
 | ---------- | ------- | ---- | -------------------------- |
 | path       | string  | ✅   | 路由路径，唯一标识         |
 | name       | string  | ❌   | 路由名称，默认使用 path    |
-| component  | string  | ❌   | 组件路径（相对于 @/ 目录） |
+| component  | string  | ❌   | 组件路径（相对于 `@/` 目录） |
 | redirect   | string  | ❌   | 重定向路径                 |
 | title      | string  | ✅   | 菜单标题                   |
 | icon       | string  |      | Element Plus 图标名称      |
@@ -108,38 +109,31 @@ export const constantRoutes: RouteRecordRaw[] = [
 | children   | array   | ❌   | 子菜单数组                 |
 | meta       | object  | ❌   | 其他元数据                 |
 
-### 3. 修改 API 接口
+### 3. 动态路由转换（utils.ts）
 
-编辑 `src/api/menu.ts`，修改为实际的 API 地址：
+`generateRoutes(menuList)` 将后端菜单数据转换为 Vue Router 配置：
 
-```typescript
-export function getMenuList() {
-  return get({
-    url: '/your-api-endpoint', // 修改为实际的 API 地址
-    config: {
-      apiName: 'mainApi',
-    },
-  })
-}
-```
+- 使用 `import.meta.glob('@/views/**/*.vue')` 预加载所有视图组件
+- 叶子节点（无 children）自动通过 `loadComponent()` 懒加载对应 `.vue` 文件
+- 父节点若未配置 `redirect`，自动重定向到第一个子路由
+- 组件名从路径提取，用于 `keep-alive` 缓存匹配
 
-### 4. 配置组件映射（可选）
+### 4. 路由守卫（guard.ts）
 
-如果需要精确控制组件加载，可以在 `src/router/utils.ts` 中配置组件映射：
+`setupRouterGuard(router)` 注册以下守卫逻辑：
 
-```typescript
-const componentMap: Record<string, any> = {
-  Home: () => import('@/views/Home/index.vue'),
-  User: () => import('@/views/System/User/index.vue'),
-  // ... 其他组件
-}
-```
+| 阶段 | 逻辑 |
+|---|---|
+| 进度条 | `features.enableProgressBar` 为 true 时，beforeEach 启动进度条，afterEach 结束 |
+| 根路径 `/` | 已登录用户重定向到首页，未登录显示门户页 |
+| 白名单 | `/login`、`/register`、`/404`、`/` 直接放行；已登录用户访问登录页自动跳首页 |
+| 未登录 | 重定向到登录页，并携带 `redirect` 参数 |
+| 动态路由 | 已登录但首次访问时，调用 `getMenuList()` 获取菜单 → 生成路由 → `router.addRoute()` → 重新导航 |
+| 页面标题 | afterEach 中设置 `document.title` |
+| TagView | 自动添加首页标签，记录当前访问路由 |
+| 埋点 | 通过 `trackEnter()` 记录页面访问行为 |
 
-## 🔧 高级配置
-
-### 退出登录时清除动态路由
-
-在用户退出登录时，需要重置动态路由状态：
+### 5. 退出登录时清除动态路由
 
 ```typescript
 import { useUserStore } from '@/store/user'
@@ -147,11 +141,12 @@ import { resetDynamicRoutes } from '@/router/guard'
 
 const userStore = useUserStore()
 
-// 退出登录
-userStore.logout()
-resetDynamicRoutes() // 清除动态路由标记
+userStore.logout()      // 清除 token、用户信息、标签页
+resetDynamicRoutes()    // 清除动态路由标记和菜单 store
 router.push('/login')
 ```
+
+## 🔧 高级配置
 
 ### 权限控制
 
@@ -161,15 +156,13 @@ router.push('/login')
 // 在 guard.ts 的 beforeEach 中添加
 if (to.meta?.permission) {
   if (!userStore.hasPermission(to.meta.permission)) {
-    next('/403') // 无权限跳转 403 页面
+    next('/403')
     return
   }
 }
 ```
 
 ### 角色控制
-
-类似地，可以添加角色检查：
 
 ```typescript
 if (to.meta?.roles) {
@@ -187,9 +180,8 @@ if (to.meta?.roles) {
 
 **本地路由应该包含：**
 
-- ✅ 登录页
-- ✅ 404 页面
-- ✅ 公共页面（如关于我们、帮助中心）
+- ✅ 登录页 / 注册页 / 404 页面
+- ✅ 门户页、个人中心、个人设置、设备信息
 - ✅ 所有用户都能访问的基础页面
 
 **动态路由应该包含：**
@@ -212,10 +204,8 @@ views/
 │   │   └── index.vue
 │   └── Role/
 │       └── index.vue
-└── Product/
-    ├── index.vue
-    └── Category/
-        └── index.vue
+└── DeviceInfo/
+    └── index.vue
 ```
 
 后端返回的 component 字段：
@@ -231,7 +221,7 @@ views/
 确保处理好各种异常情况：
 
 - API 请求失败 → 清除 token，跳转登录页
-- 组件加载失败 → 显示友好提示
+- 组件加载失败 → 控制台输出警告
 - 路由配置错误 → 控制台输出警告
 
 ## 常见问题
@@ -286,15 +276,3 @@ export function getMenuList() {
 - [Vue Router 官方文档](https://router.vuejs.org/zh/)
 - [动态路由最佳实践](https://router.vuejs.org/zh/guide/advanced/dynamic-routing.html)
 - [路由守卫文档](https://router.vuejs.org/zh/guide/advanced/navigation-guards.html)
-
-## 总结
-
-本路由系统提供了灵活的路由管理方案：
-
-- ✅ **分离关注点** - 本地路由和动态路由独立管理
-- ✅ **权限控制** - 支持基于菜单数据的权限路由
-- ✅ **易于扩展** - 可以轻松添加新的路由和中间件
-- ✅ **类型安全** - 完整的 TypeScript 类型支持
-- ✅ **错误处理** - 完善的异常处理机制
-
-立即开始使用吧！🚀
