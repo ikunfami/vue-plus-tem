@@ -24,11 +24,10 @@ app.use(i18n)
 app.mount('#app')
 
 import { hidePageLoading } from './utils/loading'
-import { permission as vPermission, role as vRole } from './directives/permission'
-import vWatermark from './directives/watermark'
+import { installPermission, installTrack, installWatermark } from './directives'
 
-app.directive('permission', vPermission)
-app.directive('role', vRole)
-app.directive('watermark', vWatermark)
+app.use(installPermission)
+app.use(installTrack)
+app.use(installWatermark)
 
 hidePageLoading()

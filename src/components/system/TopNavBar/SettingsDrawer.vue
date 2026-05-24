@@ -108,6 +108,10 @@
             <span>显示刷新按钮</span>
             <el-switch v-model="app.showRefreshButton" size="small" />
           </div>
+          <div class="settings-switch-item">
+            <span>显示快捷导航</span>
+            <el-switch v-model="app.showQuickNav" size="small" />
+          </div>
         </div>
       </div>
 

@@ -67,6 +67,8 @@ export interface AppConfig {
     globalSearchStyle: 'icon' | 'input'
     /** 是否显示刷新按钮 */
     showRefreshButton: boolean
+    /** 是否显示快捷导航 */
+    showQuickNav: boolean
   }
 
   /**
@@ -178,6 +180,7 @@ export const config: AppConfig = {
     showGlobalSearch: true,
     globalSearchStyle: 'icon' as 'icon' | 'input',
     showRefreshButton: true,
+    showQuickNav: true,
   },
 
   routes: {

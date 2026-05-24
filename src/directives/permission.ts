@@ -1,4 +1,4 @@
-import type { Directive } from 'vue'
+import type { App, Directive } from 'vue'
 import { watch } from 'vue'
 import { useUserStore } from '@/store/user'
 
@@ -42,4 +42,9 @@ export const role: Directive = {
   unmounted(el) {
     ;(el as any)._roleStop?.()
   },
+}
+
+export function install(app: App) {
+  app.directive('permission', permission)
+  app.directive('role', role)
 }

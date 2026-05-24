@@ -232,6 +232,14 @@
             </div>
             <el-switch v-model="app.showRefreshButton" />
           </div>
+          <el-divider />
+          <div class="personalization-item">
+            <div class="personalization-info">
+              <div class="personalization-title">显示快捷导航</div>
+              <div class="personalization-desc">控制顶部是否显示快捷导航入口</div>
+            </div>
+            <el-switch v-model="app.showQuickNav" />
+          </div>
           <el-divider v-if="app.showGlobalSearch" />
           <div v-if="app.showGlobalSearch" class="personalization-item">
             <div class="personalization-info">

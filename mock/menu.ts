@@ -255,6 +255,13 @@ const adminMenus = [
         title: '水印组件',
         icon: 'Stamp',
       },
+      {
+        path: '/component-test/track',
+        name: 'TrackDemo',
+        component: 'views/ComponentTest/TrackDemo/index',
+        title: '埋点测试',
+        icon: 'DataAnalysis',
+      },
     ],
   },
   {

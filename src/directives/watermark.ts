@@ -1,4 +1,4 @@
-import type { DirectiveBinding } from 'vue'
+import type { App, DirectiveBinding } from 'vue'
 import { drawTextWatermark, drawImageWatermark } from '@/utils/watermark'
 
 export interface WatermarkDirectiveOptions {
@@ -26,11 +26,17 @@ async function applyWatermark(el: HTMLElement, options: WatermarkDirectiveOption
   el.style.backgroundRepeat = 'repeat'
 }
 
-export default {
+const vWatermark = {
   async mounted(el: HTMLElement, binding: DirectiveBinding<WatermarkDirectiveOptions>) {
     await applyWatermark(el, binding.value || {})
   },
   async updated(el: HTMLElement, binding: DirectiveBinding<WatermarkDirectiveOptions>) {
     await applyWatermark(el, binding.value || {})
   },
+}
+
+export default vWatermark
+
+export function install(app: App) {
+  app.directive('watermark', vWatermark)
 }

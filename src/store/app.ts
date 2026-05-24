@@ -85,6 +85,9 @@ export const useAppStore = defineStore(
     // 是否显示刷新按钮
     const showRefreshButton = ref(config.app.showRefreshButton)
 
+    // 是否显示快捷导航
+    const showQuickNav = ref(config.app.showQuickNav)
+
     // 系统版本
     const version = ref(config.app.version)
 
@@ -185,6 +188,11 @@ export const useAppStore = defineStore(
       showRefreshButton.value = val
     }
 
+    // 设置是否显示快捷导航
+    function setShowQuickNav(val: boolean) {
+      showQuickNav.value = val
+    }
+
     // 设置功能开关
     function setFeatures(val: typeof config.features) {
       features.value = { ...val }
@@ -224,6 +232,7 @@ export const useAppStore = defineStore(
       showGlobalSearch.value = config.app.showGlobalSearch
       globalSearchStyle.value = config.app.globalSearchStyle
       showRefreshButton.value = config.app.showRefreshButton
+      showQuickNav.value = config.app.showQuickNav
       version.value = config.app.version
       features.value = { ...config.features }
       message.value = { ...config.message }
@@ -260,6 +269,7 @@ export const useAppStore = defineStore(
       showGlobalSearch,
       globalSearchStyle,
       showRefreshButton,
+      showQuickNav,
       version,
       features,
       message,
@@ -281,6 +291,7 @@ export const useAppStore = defineStore(
       setShowGlobalSearch,
       setGlobalSearchStyle,
       setShowRefreshButton,
+      setShowQuickNav,
       setFeatures,
       setMessage,
       setPagination,

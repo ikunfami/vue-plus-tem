@@ -1,7 +1,11 @@
 <template>
   <div class="login-container">
     <!-- 测试账号悬浮按钮 -->
-    <div class="test-account-float" @click="dialogVisible = true">
+    <div
+      v-track="{ event: 'open_test_account', name: '打开测试账号面板' }"
+      class="test-account-float"
+      @click="dialogVisible = true"
+    >
       <el-icon :size="20"><QuestionFilled /></el-icon>
       <span>账号</span>
     </div>
@@ -18,6 +22,11 @@
         <div
           v-for="item in accountList"
           :key="item.name"
+          v-track="{
+            event: 'select_test_account',
+            name: '选择测试账号',
+            data: { account: item.name, type: item.type },
+          }"
           class="account-card"
           @click="fillAccount(item)"
         >
@@ -82,6 +91,11 @@
 
         <el-form-item>
           <el-button
+            v-track="{
+              event: 'click_login',
+              name: '登录按钮',
+              data: { username: loginForm.username },
+            }"
             type="primary"
             size="large"
             style="width: 100%"
@@ -94,7 +108,12 @@
 
         <div class="login-footer">
           <span>还没有账号？</span>
-          <el-link type="primary" @click="router.push('/register')">立即注册</el-link>
+          <el-link
+            v-track="{ event: 'go_register', name: '前往注册' }"
+            type="primary"
+            @click="router.push('/register')"
+            >立即注册</el-link
+          >
         </div>
       </el-form>
     </div>

@@ -28,6 +28,13 @@
       </el-button>
     </el-tooltip>
 
+    <!-- 快捷导航 -->
+    <el-tooltip v-if="app.showQuickNav" content="快捷导航" placement="bottom">
+      <el-button text @click="quickNavVisible = true">
+        <el-icon><Star /></el-icon>
+      </el-button>
+    </el-tooltip>
+
     <!-- 文档链接 -->
     <el-tooltip :content="$t('navbar.doc')" placement="bottom">
       <el-button text @click="handleDoc">
@@ -137,6 +144,7 @@
   </div>
 
   <SettingsDrawer v-model:visible="settingsVisible" />
+  <QuickNavDialog v-model:visible="quickNavVisible" />
 </template>
 
 <script setup lang="ts">
@@ -147,6 +155,7 @@ import { useUserStore } from '@/store/user'
 import { toggleTheme } from '@/utils/theme'
 import { ElMessageBox } from 'element-plus'
 import SettingsDrawer from './SettingsDrawer.vue'
+import QuickNavDialog from './QuickNavDialog.vue'
 import {
   Document,
   Bell,
@@ -162,6 +171,7 @@ import {
   Switch,
   Search,
   Refresh,
+  Star,
 } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
@@ -178,6 +188,9 @@ const refreshPage = inject<() => void>('refreshPage')
 const handleRefresh = () => {
   refreshPage?.()
 }
+
+// 快捷导航弹窗
+const quickNavVisible = ref(false)
 
 // 系统设置抽屉
 const settingsVisible = ref(false)

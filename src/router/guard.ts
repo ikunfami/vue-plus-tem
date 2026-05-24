@@ -8,6 +8,7 @@ import { notFoundRoute } from './routes'
 import { start, done } from '@/utils/progress'
 import { config } from '@/config'
 import { useAppStore } from '@/store'
+import { trackEnter, initTracking } from '@/utils/track'
 
 /**
  * 标记是否已经添加过动态路由
@@ -40,6 +41,10 @@ export function setupRouterGuard(router: Router) {
   // 注意：useAppStore 必须在 setupRouterGuard 内部调用，不能在模块级别调用
   // 否则在 main.ts 中 app.use(pinia) 之前就会被执行
   const appStore = useAppStore()
+
+  // 初始化埋点系统（补发上次未发送的记录）
+  const userStore = useUserStore()
+  initTracking(userStore.userInfo?.id)
   if (appStore.features.enableProgressBar) {
     router.beforeEach(() => {
       start()
@@ -132,7 +137,7 @@ export function setupRouterGuard(router: Router) {
   })
 
   // 全局后置守卫
-  router.afterEach((to) => {
+  router.afterEach((to, from) => {
     // 设置页面标题
     if (to.meta?.title) {
       document.title = `${to.meta.title} - ${config.app.systemName}`
@@ -149,6 +154,19 @@ export function setupRouterGuard(router: Router) {
 
     tagViewStore.addView(to)
     tagViewStore.updateVisitedView(to)
+
+    // 记录页面访问埋点
+    const userStore = useUserStore()
+    trackEnter(
+      {
+        path: to.path,
+        fullPath: to.fullPath,
+        query: to.query,
+        fromPath: from?.fullPath,
+      },
+      (to.meta?.title as string) || document.title,
+      userStore.userInfo?.id
+    )
   })
 }
 

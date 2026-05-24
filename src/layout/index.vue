@@ -32,7 +32,7 @@ provide('refreshPage', refreshPage)
 
 <template>
   <component :is="currentLayout">
-    <router-view v-slot="{ Component, route }" v-if="isRouterShow">
+    <router-view v-if="isRouterShow" v-slot="{ Component, route }">
       <keep-alive :include="tagViewStore.cachedViews">
         <component :is="Component" :key="route.path" />
       </keep-alive>

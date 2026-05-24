@@ -130,6 +130,11 @@
               <el-switch v-model="app.showRefreshButton" />
             </el-form-item>
           </el-col>
+          <el-col :span="8">
+            <el-form-item label="显示快捷导航">
+              <el-switch v-model="app.showQuickNav" />
+            </el-form-item>
+          </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col v-if="app.showGlobalSearch" :span="8">
