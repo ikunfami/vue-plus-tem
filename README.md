@@ -45,6 +45,13 @@
 - 路由守卫（白名单、登录校验、动态路由加载）
 - 退出登录
 
+### 个人中心与设备管理
+- 个人中心页面（个人信息 / 文章 / 应用 / 项目）
+- 个人设置（基本设置 / 安全设置 / 个性化 / 账号绑定 / 新消息通知）
+- 登录设备管理：查看当前设备、其他在线设备、登录历史记录
+- 设备信息自动识别：通过 `navigator.userAgent` 和 Client Hints API 解析真实设备品牌、型号、浏览器、操作系统
+- 支持单设备退出、删除记录、批量退出所有其他设备
+
 ### Mock 数据
 - 集成 `vite-plugin-mock`，本地开发无需后端即可联调
 - 覆盖用户、菜单、权限、角色等常用接口
@@ -102,6 +109,7 @@
 │   │   ├── http.ts          # HTTP 便捷方法
 │   │   ├── theme.ts         # 主题管理
 │   │   ├── color.ts         # 主题色应用
+│   │   ├── device.ts        # 设备信息解析（UA / Client Hints / IP 定位）
 │   │   ├── loading.ts       # 页面加载动画
 │   │   └── progress.ts      # 进度条
 │   ├── views/               # 页面视图
@@ -114,7 +122,10 @@
 │   │   ├── Product/         # 商品管理
 │   │   ├── Order/           # 订单管理
 │   │   ├── Statistics/      # 数据统计
-│   │   └── ComponentTest/   # 组件测试
+│   │   ├── ComponentTest/   # 组件测试
+│   │   ├── Profile/         # 个人中心
+│   │   ├── ProfileSettings/ # 个人设置
+│   │   └── DeviceInfo/      # 设备信息（登录设备管理）
 │   ├── App.vue              # 根组件
 │   ├── main.ts              # 应用入口
 │   └── style.scss           # 全局样式

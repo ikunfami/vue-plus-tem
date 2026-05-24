@@ -97,6 +97,7 @@ vuePlusTemplate/
 │       ├── http.ts            # HTTP 便捷方法（get/post/put/del）
 │       ├── theme.ts           # 主题管理（light/dark/auto + 背景色应用）
 │       ├── color.ts           # 主题色动态应用（Element Plus 变量）
+│       ├── device.ts          # 设备信息解析（UA 解析 / Client Hints / IP 定位）
 │       ├── dayjs.ts           # Dayjs 配置/入口
 │       ├── loading.ts         # 页面加载动画
 │       ├── progress.ts        # NProgress 进度条
@@ -175,6 +176,7 @@ vuePlusTemplate/
 - **动态背景色**：亮色模式内容区背景由 `appStore.defaultBackgroundColor` 控制（默认 `#F3F6FB`），通过 `applyBackgroundColor()` 应用到 `--bg` 变量；暗色模式下自动移除 `--bg` 内联样式，让 `:root.dark` 的暗色变量生效。面板（侧边栏/顶部）始终使用 `--panel-bg`（亮色 `#fff`）。
 - **全局搜索**：`app.showGlobalSearch` 控制是否显示，`app.globalSearchStyle` 控制样式（`icon` 图标按钮 / `input` 输入框），支持 `Ctrl+K` 快捷键唤起。配置同步在系统设置抽屉、系统配置页面和个人设置个性化板块。
 - **登录指引**：`app.enableGuide` 控制是否启用新用户登录指引，默认 `true`。关闭后登录不再唤起指引流程。
+- **设备信息管理**：`/device-info` 固定路由，展示当前在线设备、其他设备及登录历史。当前设备信息通过 `navigator.userAgent` / `navigator.userAgentData`（Client Hints）实时解析，IP 和位置通过 `ipapi.co` 获取。
 
 ### 4.3 TypeScript（`tsconfig.app.json`）
 - 继承 `@vue/tsconfig/tsconfig.dom.json`。
@@ -232,7 +234,8 @@ npm run format
 11. **登录页测试账号** —— 登录页右侧悬浮按钮可唤起测试账号 Dialog，点击卡片自动填充用户名密码并提示切换成功。
 12. **TagView 首页置顶** —— 多标签页中首页始终排在第一位；若标签栏中无首页，路由切换后会自动添加。
 13. **登录指引开关** —— `config.app.enableGuide` 控制是否启用新用户登录指引，`app.ts` store 同步管理 `enableGuide` / `setEnableGuide`。关闭后登录不再唤起指引，切换账号也不会重新触发。
+14. **设备信息解析** —— `src/utils/device.ts` 提供 `parseDeviceInfo()` 从 `navigator.userAgent` 和 `navigator.userAgentData`（Client Hints API）解析真实设备名称、品牌、型号、浏览器、操作系统。注意：`userAgentData.brands` 返回的是**浏览器品牌**，不是设备品牌，设备型号应使用 `getHighEntropyValues(['model'])`。PC 端（Windows/Linux）通常无法获取品牌和型号，会返回空字符串。IP 和地理位置通过 `fetchIpLocation()` 调用 `ipapi.co` 获取。
 
 ---
 
-> 最后更新：2026-05-24（新增 `enableGuide` 登录指引开关配置 / 登录页测试账号悬浮按钮 / TagView 首页置顶 / Mock 数据服务；完善系统管理页面（用户/角色/权限/菜单）；API 层重构简化）
+> 最后更新：2026-05-24（新增设备信息管理页面 / `device.ts` UA 解析工具 / `enableGuide` 登录指引开关配置 / 登录页测试账号悬浮按钮 / TagView 首页置顶 / Mock 数据服务；完善系统管理页面（用户/角色/权限/菜单）；API 层重构简化）

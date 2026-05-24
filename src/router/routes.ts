@@ -6,6 +6,7 @@ import Register from '@/views/Register/index.vue'
 import Gateway from '@/views/Gateway/index.vue'
 import Profile from '@/views/Profile/index.vue'
 import ProfileSettings from '@/views/Profile/Settings/index.vue'
+import DeviceInfo from '@/views/DeviceInfo/index.vue'
 import NotFound from '@/views/404/index.vue'
 
 // 设置组件 name，供 keep-alive 的 include 匹配
@@ -15,6 +16,7 @@ import NotFound from '@/views/404/index.vue'
 ;(Gateway as any).name = 'Gateway'
 ;(Profile as any).name = 'Profile'
 ;(ProfileSettings as any).name = 'ProfileSettings'
+;(DeviceInfo as any).name = 'DeviceInfo'
 ;(NotFound as any).name = 'NotFoundPage'
 
 /**
@@ -76,6 +78,15 @@ export const constantRoutes: RouteRecordRaw[] = [
     component: ProfileSettings,
     meta: {
       title: '个人设置',
+      hidden: true,
+    },
+  },
+  {
+    path: '/device-info',
+    name: 'DeviceInfo',
+    component: DeviceInfo,
+    meta: {
+      title: '设备信息',
       hidden: true,
     },
   },

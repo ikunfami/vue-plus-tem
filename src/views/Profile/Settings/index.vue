@@ -94,7 +94,7 @@
               <div class="security-title">登录设备</div>
               <div class="security-desc">最近登录：2026-05-22 14:30 杭州市</div>
             </div>
-            <el-button text type="primary">查看</el-button>
+            <el-button text type="primary" @click="router.push('/device-info')">查看</el-button>
           </div>
         </div>
       </div>
@@ -411,6 +411,7 @@ import { useAppStore } from '@/store'
 import { ElMessageBox } from 'element-plus'
 
 const app = useAppStore()
+const router = useRouter()
 
 const activeMenu = ref('basic')
 
