@@ -11,6 +11,10 @@ import router from './router'
 import pinia from './store'
 import i18n from './i18n'
 import { setupRouterGuard } from './router/guard'
+import setupClientMock from './mock-client'
+
+// 在应用启动前初始化浏览器端 Mock（仅在静态部署且启用 mock 时生效）
+setupClientMock()
 
 initTheme()
 
