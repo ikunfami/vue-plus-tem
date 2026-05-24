@@ -49,16 +49,18 @@
             trigger="click"
           >
             <template #reference>
-              <el-button type="primary" link size="small" :icon="EditPen">
-                添加自定义
-              </el-button>
+              <el-button type="primary" link size="small" :icon="EditPen"> 添加自定义 </el-button>
             </template>
             <el-form label-position="top" size="small" class="custom-form">
               <el-form-item label="名称">
                 <el-input v-model="customForm.title" placeholder="例如：订单详情" clearable />
               </el-form-item>
               <el-form-item label="路径">
-                <el-input v-model="customForm.path" placeholder="例如：/order/detail?id=123" clearable />
+                <el-input
+                  v-model="customForm.path"
+                  placeholder="例如：/order/detail?id=123"
+                  clearable
+                />
               </el-form-item>
               <el-form-item>
                 <el-button type="primary" size="small" style="width: 100%" @click="handleAddCustom">

@@ -288,6 +288,51 @@ const adminMenus = [
       },
     ],
   },
+  {
+    path: '/api-docs',
+    name: 'ApiDocs',
+    component: 'views/ApiDocs/index',
+    title: '接口文档',
+    icon: 'Document',
+    redirect: '/api-docs/user',
+    children: [
+      {
+        path: '/api-docs/user',
+        name: 'ApiDocsUser',
+        component: 'views/ApiDocs/User/index',
+        title: '用户模块',
+        icon: 'User',
+      },
+      {
+        path: '/api-docs/menu',
+        name: 'ApiDocsMenu',
+        component: 'views/ApiDocs/Menu/index',
+        title: '菜单模块',
+        icon: 'Menu',
+      },
+      {
+        path: '/api-docs/permission',
+        name: 'ApiDocsPermission',
+        component: 'views/ApiDocs/Permission/index',
+        title: '权限模块',
+        icon: 'Lock',
+      },
+      {
+        path: '/api-docs/role',
+        name: 'ApiDocsRole',
+        component: 'views/ApiDocs/Role/index',
+        title: '角色模块',
+        icon: 'UserFilled',
+      },
+      {
+        path: '/api-docs/track',
+        name: 'ApiDocsTrack',
+        component: 'views/ApiDocs/Track/index',
+        title: '埋点模块',
+        icon: 'DataAnalysis',
+      },
+    ],
+  },
 ]
 
 const userMenus = [
